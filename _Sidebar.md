@@ -4,6 +4,7 @@
   - [[compile_commands.json]]
   - [[Initialization options]]
   - [[FAQ]]
-* [[Editor configuration]]
+* Editor configuration
   - [[Emacs]]
+  - [[Neovim]]
 * [[Debugging]]
