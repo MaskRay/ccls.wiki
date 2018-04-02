@@ -14,7 +14,7 @@ cd ccls
 git submodule update --init
 mkdir release
 cmake -DCMAKE_BUILD_TYPE=Release -Brelease -H.
-make -C release
+cmake --build release
 ```
 
 The executable is at `release/ccls`.
