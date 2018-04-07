@@ -48,14 +48,10 @@ ccls. Debug is recommended when debugging cquery with a debugger. Since cquery
 defaults to a Release build it usually isn't necessary to define this option
 unless you're debugging an issue in ccls with a debugger.
 
-* `-DSYSTEM_CLANG=(ON|OFF)`
+* `-DSYSTEM_LIBCLANG=(ON|OFF)`
 
-Enable `SYSTEM_CLANG` if you want to use your own system installation of Clang
-instead of downloading Clang during the configure process. This requires you to
-have a recent installation of Clang/LLVM installed on your system. Note that
-using system Clang is not recommended and there is a higher chance of bugs due
-to possible version differences between downloaded Clang and system installed
-Clang.
+Enable `SYSTEM_LIBCLANG` if you want to link ccls against a system installation 
+of libclang instead of downloading libclang during the configure process.
 
 * `-DCMAKE_PREFIX_PATH="custom_install_path"`
 
@@ -67,15 +63,18 @@ subdirectories containing the required Clang headers and libraries. For example,
 to use a system installation of Clang on Windows you can add the following
 option: `-DCMAKE_PREFIX_PATH="C:/Program Files/LLVM"`.
 
-If the 'include' and 'lib' directories reside in two different parent
-directories (possible when building LLVM from source) you will have to add both
-these directories to CMAKE_PREFIX_PATH separated by a ';'
-(`-DCMAKE\_PREFIX\_PATH="<include-parent-dir>;<lib-parent-dir>"`).
+You may add directories for `include` and `lib` separated by a `;`, e.g. to use trunk clang:
+`-DCMAKE_PREFIX_PATH="$HOME/Dev/llvm/release;$HOME/Dev/llvm/tools/clang"`
+
+# Windows
+
+If using Windows the automatically downloaded LLVM binaries are 64-bit; you should build cquery in 64-bit as well. You can tell cmake to build 64-bit using `-DCMAKE_GENERATOR_PLATFORM=x64`
 
 
-My personal config:
+MaskRay's config:
 ```zsh
-CXX=clang++ cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_LINKER=/usr/bin/ld.lld -DCMAKE_EXPORT_COMPILE_COMMANDS=On -DSYSTEM_CLANG=On -DCMAKE_PREFIX_PATH="$HOME/Dev/llvm/static-release;$HOME/Dev/llvm/tools/clang" -Brelease -H.
+cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_LINKER=ld.lld -DCMAKE_EXPORT_COMPILE_COMMANDS=On -DSYSTEM_LIBCLANG=On -DCMAKE_PREFIX_PATH="$HOME/Dev/llvm/static-release;$HOME/Dev/llvm/tools/clang" -Brelease -H.
+cmake --build release
 ```
 
 ```

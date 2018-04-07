@@ -50,4 +50,7 @@ you cannot use `` `command` `` or space-separated arguments like `%cpp -std=gnu+
 
 ### Windows
 
-`-fms-extensions -fms-compatibility -fdelayed-template-parsing` in clang-cl mode.
+If your project is compiled with MSVC, you may change the compiler driver to `clang-cl`, and use the initialization option `extraClangArguments` pass three options:
+`-fms-extensions -fms-compatibility -fdelayed-template-parsing`.
+
+See https://clang.llvm.org/docs/MSVCCompatibility.html

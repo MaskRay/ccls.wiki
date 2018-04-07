@@ -98,3 +98,7 @@ wget 'https://git.archlinux.org/svntogit/packages.git/plain/trunk/config?h=packa
 yes '' | make config
 bear make -j bzImage modules
 ```
+
+## Misc
+
+`compile_commands.json` should reside in the project root. Set the initialization option `compilationDatabaseDirectory` for an alternative directory containing `compile_commands.json`.
