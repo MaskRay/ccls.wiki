@@ -180,6 +180,11 @@ ccls-sem-function-colors
 ccls-sem-macro-colors
 ;; ...
 ccls-sem-member-face  ;; defaults to t :slant italic
+
+;; To customize faces used
+(face-spec-set 'cquery-sem-member-face
+               '((t :slant "normal"))
+               'face-defface-spec)
 ```
 
 by default only one face is used for each symbol kind (type/function/variable/member function)
