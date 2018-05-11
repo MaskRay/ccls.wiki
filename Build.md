@@ -5,7 +5,7 @@ To get started building ccls, first install the required dependencies:
 * CMake 3.1 or higher
 * C++ Compiler with C++17 support:
   * Clang 5 or higher
-  * GCC 5 or higher
+  * GCC 6 or higher
   * MSVC 2017 or higher (included with VS2017 Build Tools)
 
 After installing the required dependencies, clone the repository along with its
@@ -92,4 +92,10 @@ cmake --build release
 ├── libclang.so -> libclang.so.7
 ├── libclang.so.7 -> libclang.so.7.0
 └── libclang.so.7.0
+```
+
+If you don't have an up-to-date `libstdc++` and want to use `libc++` in the bundled clang+llvm archive:
+
+```zsh
+cmake -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_CXX_COMPILER=clang++ -DCLANG_USE_BUNDLED_LIBC++=on -Brelease -H.
 ```
