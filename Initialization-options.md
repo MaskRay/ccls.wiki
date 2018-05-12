@@ -12,9 +12,9 @@ You can also pass options through the command line option `--init`:
 * shell: `--init='{"enableComments": 2}'` . Single quotes are used to escape words in shell.
 * Emacs: `(setq ccls-extra-init-params '(:enableComments 2 :cacheFormat "msgpack"))`
 
-## `indexerCount` number of indexer threads
+## `index.threads` number of indexer threads
 
-If `indexerCount` is 0, use 80% of `std::thread::hardware_concurrency()`.
+If `index.threads` is 0, use `std::thread::hardware_concurrency()`.
 
 ## `index.comments`: indexing comments
 
@@ -37,13 +37,13 @@ This feature requires UI support as multi-line hover results poses a problem to 
 Two cache serialization formats are supported.
 
 ```json
+"cacheFormat": "binary"
 "cacheFormat": "json"
-"cacheFormat": "msgpack"
 ```
 
-`"json"` generates `cacheDirectory/.../xxx.json` files which can be pretty printed with jq.
+`"binary"` uses a compact binary serialization format which typically takes only 60% of the corresponding JSON size, but is difficult to inspect. It does not store map keys and you need to re-index whenever a struct member has changed.
 
-`"msgpack"` uses a compact binary serialization format (the underlying wire format is [MessagePack](https://msgpack.org/index.html)) which typically takes only 60% of the corresponding JSON size, but is difficult to inspect. `"msgpack"` does not store map keys and you need to re-index whenever a struct member has changed.
+`"json"` generates `cacheDirectory/.../xxx.json` files which can be pretty printed with jq.
 
 ## `completion.filterAndSort`: completion filtering and sorting
 

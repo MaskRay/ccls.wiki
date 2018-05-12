@@ -6,8 +6,6 @@
 
 ### Install [emacs-ccls](https://github.com/MaskRay/emacs-ccls)
 
-https://github.com/melpa/melpa/pull/5405
-
 https://melpa.org/#/ccls
 
 ### Configure
