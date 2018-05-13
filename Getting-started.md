@@ -18,14 +18,12 @@ cmake --build release
 
 The executable is at `release/ccls`.
 
-If your `libstdc++ < 5.3` or have an old GCC/Clang, you may use the `-DCLANG_USE_BUNDLED_LIBC++=on` command at [[Build]].
+If your `libstdc++` is too old (no C++17 header files) or have an old GCC/Clang, you may use the `-DCLANG_USE_BUNDLED_LIBC++=on` command at [[Build]].
 
 * Mac OS X: [homebrew-ccls](https://github.com/twlz0ne/homebrew-ccls)
 * Arch Linux: [aur/ccls-git](https://aur.archlinux.org/packages/ccls-git)
-* `cmake -H. -Brelease -DCLANG_USE_BUNDLED_LIBC++=on`
-  + FreeBSD 11, as `base` does not provide `libc++experimental.a`.
-  + Linux with `libstdc++<5.3`, e.g. Ubuntu 16.04
-* `cmake -H. -Brelease`, Linux with newer libstdc++, e.g. Arch Linux
+* `cmake -H. -Brelease -DCLANG_USE_BUNDLED_LIBC++=on`, e.g. FreeBSD 11
+* `cmake -H. -Brelease`, Linux with newer libstdc++, e.g. Arch Linux, FreeBSD 12
 
 ### Project setup
 
