@@ -7,4 +7,5 @@
 * Editor configuration
   - [[Emacs]]
   - [[Neovim]]
+  - [[Vim]]
 * [[Debugging]]
