@@ -55,6 +55,10 @@ option: `-DCMAKE_PREFIX_PATH="C:/Program Files/LLVM"`.
 You may add directories for `include` and `lib` separated by a `;`, e.g. to use trunk clang:
 `-DCMAKE_PREFIX_PATH="$HOME/Dev/llvm/release;$HOME/Dev/llvm/tools/clang"`
 
+* `-DUSE_SHARED_LLVM=on`
+
+Link against `libLLVM.so` instead of `libLLVMSupport.a libLLVMDemangle.a ...`
+
 ## Windows
 
 If using Windows the automatically downloaded LLVM binaries are 64-bit; you should build cquery in 64-bit as well. You can tell cmake to build 64-bit using `-DCMAKE_GENERATOR_PLATFORM=x64`
