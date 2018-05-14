@@ -37,6 +37,6 @@ Now it's good to go! Navigate to a C/C++/... project and test. Make sure you hav
 
 ## LanguageClient-neovim
 
-Despite the name, [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim) do support vim besides neovim.
+Despite the name, [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim) does support vim besides neovim.
 
 You are welcome to help provide vim spefici details here by editing the wiki. Meantime please refer to the [[Neovim]] page.
