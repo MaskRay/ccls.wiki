@@ -1,7 +1,7 @@
 ### Outline
 
 1. Build ccls / prebuilt binary (below)
-2. Setup your editor [[Editor configuration]]
+2. Setup your editor
 3. Project setup: generate `compile_commands.json` or `.ccls`
 
 ### Build the language server
@@ -24,6 +24,10 @@ If your `libstdc++` is too old (no C++17 header files) or have an old GCC/Clang,
 * Arch Linux: [aur/ccls-git](https://aur.archlinux.org/packages/ccls-git)
 * `cmake -H. -Brelease -DCLANG_USE_BUNDLED_LIBC++=on`, e.g. FreeBSD 11
 * `cmake -H. -Brelease`, Linux with newer libstdc++, e.g. Arch Linux, FreeBSD 12
+
+### Setup your editor
+
+Find your editor from the sidebar under the section "Editor configuration".
 
 ### Project setup
 
