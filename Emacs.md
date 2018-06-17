@@ -15,8 +15,7 @@ The only required configuration is `ccls-executable`. Others have good defaults.
 `xref-find-definitions` (default: `M-.`) / highlighting of the symbol at point / type signature in echo area should work out-of-box. Read on for customization and more features.
 
 ```elisp
-(setq ccls-executable "/path/to/ccls/build/release/bin/ccls")
-;; ;; Arch Linux aur/ccls-git aur/ccls
+(setq ccls-executable "/path/to/ccls/release/ccls")
 ;; (setq ccls-executable "/usr/bin/ccls")
 
 ;; ;; Log file
@@ -24,12 +23,20 @@ The only required configuration is `ccls-executable`. Others have good defaults.
 ;; ;; Cache directory, both relative and absolute paths are supported
 ;; (setq ccls-cache-dir ".ccls_cached_index")
 ;; ;; Initialization options
-;; (setq ccls-extra-init-params '(:cacheFormat "msgpack"))
+;; (setq ccls-extra-init-params '(:completion (:detailedLabel t)))
+```
+
+You may leave `ccls-executable` unchanged (default: `ccls`) and create a shell wrapper named `ccls` and put it into your `PATH`:
+```zsh
+#!/bin/zsh
+#export CCLS_TRACEME=1 # if you want to debug ccls, stop it right after main() is called
+#export LD_LIBRARY_PATH=~/Dev/llvm/release/lib # if you link against shared library libLLVM.so, not statically
+exec ~/Dev/Util/ccls/release/ccls --log-file=/tmp/ccls.log "$@"
 ```
 
 #### Projects with subprojects
 
-For each source file that has turned on `lsp-ccls-enable`, variable `MaskRay-roots`, projectile, `compile_commands.json` are consulted to locate the project root and the associated lsp-mode workspace. If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `(setq MaskRay-roots '("~/my-root-project" ))` to override projectile roots.
+For each source file that has turned on `lsp-ccls-enable`, projectile is consulted to locate the project root and the associated lsp-mode workspace. If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `touch .ccls-root` in the root directory to override projectile roots.
 
 If you do not mind files in subprojects are treated as part of the whole project in projectile:
 
@@ -54,6 +61,8 @@ To turn on ccls for all C/C++ modes:
 ;; Also see lsp-project-whitelist lsp-project-blacklist ccls-root-matchers
 ```
 
+MaskRay's doom-emacs configuration: <https://github.com/MaskRay/Config/blob/master/home/.config/doom/modules/private/my-cc/config.el>
+
 ### Diagnostics
 
 * `M-x lsp-capabilities` LSP workspace is initialized correctly
@@ -62,13 +71,15 @@ To turn on ccls for all C/C++ modes:
 
 The buffer `*lsp-ccls stderr*` and `--log-file=/tmp/cq.log` contain logs.
 
+Also refer to [[Debugging]].
+
 ## [[Initialization options]]
 
 Initialization options are defined in [config.h](https://github.com/MaskRay/ccls/blob/master/src/config.h), but you need to customize them in S-exp.
 Use `t` for true, `:json-false` for false, `:json-null` for null.
 
 ```elisp
-(setq ccls-extra-init-params '(:index (:comments 2) :cacheFormat "msgpack" :completion (:detailedLabel t)))
+(setq ccls-extra-init-params '(:index (:comments 2) :completion (:detailedLabel t)))
 ```
 
 ### Find definitions/references
@@ -120,7 +131,7 @@ Aside from definitions/references/workspace symbol, ccls provides some LSP exten
 ```elisp
 (ccls-xref-find-custom "$ccls/base")
 (ccls-xref-find-custom "$ccls/callers")
-(ccls-xref-find-custom "$ccls/derived")
+; Use lsp-goto-implementation or lsp-ui-peek-find-implementation for derived types/functions
 (ccls-xref-find-custom "$ccls/vars")
 
 ;; Alternatively, use lsp-ui-peek interface
@@ -151,7 +162,7 @@ Install [company-lsp](https://github.com/tigersoldier/company-lsp) and add `comp
 
 Type `#i"` (or `#include "`) for quote-style includes and `#i<` (or `#include <`) for system headers.
 
-See https://github.com/MaskRay/ccls/pull/391#issuecomment-362872732 for an alternative view (contextual parent as detail, signature as label)
+See https://github.com/cquery-project/cquery/pull/391#issuecomment-362872732 for an alternative view (contextual parent as detail, signature as label)
 ```elisp
 (setq ccls-extra-init-params '(:completion (:detailedLabel t)))
 ```
@@ -182,7 +193,7 @@ ccls-sem-macro-colors
 ccls-sem-member-face  ;; defaults to t :slant italic
 
 ;; To customize faces used
-(face-spec-set 'cquery-sem-member-face
+(face-spec-set 'ccls-sem-member-face
                '((t :slant "normal"))
                'face-defface-spec)
 ```
