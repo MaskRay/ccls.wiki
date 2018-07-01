@@ -30,6 +30,7 @@ Additional notes: If your `libstdc++` is too old (no C++17 header files) or have
 ### Setup your editor
 
 Find your editor from the sidebar under the section "Editor configuration".
+If you use other editors not listed there (LSP decouples servers and clients, so every language client should work), make sure to configure `cacheDirectory` in [[Initialization options]].
 
 ### Project setup
 
