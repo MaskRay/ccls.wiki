@@ -23,8 +23,7 @@ are not supported at the moment.
 * `-DSYSTEM_CLANG=(ON|OFF)`
 
   Default: ON  
-  Enable `SYSTEM_CLANG` if you want to link ccls against a system installation
-  of Clang instead of downloading Clang from releases.llvm.org during the configure process.
+  Enable `SYSTEM_CLANG` if you want to link ccls against a system/local Clang instead of downloading Clang from releases.llvm.org during the configure process.
 
   ```
   % cmake -H. -Brelease -DCMAKE_INSTALL_PREFIX=/usr -DSYSTEM_CLANG=On
@@ -33,7 +32,7 @@ are not supported at the moment.
 
 * `-DCLANG_USE_BUNDLED_LIBC++=on`
 
-  `clang+llvm*` downloaded from releases.llvm.org also provides libc++ libraries.  
+  `clang+llvm*` downloaded from releases.llvm.org also provides libc++ libraries.
   If your `libstdc++` is too old, you can use `libc++` in the bundled clang+llvm archive:
 
   ```zsh
