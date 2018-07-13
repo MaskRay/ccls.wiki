@@ -10,7 +10,7 @@ To tell ccls how to find the source tree in your project, you may create either 
 
 ## Editor configuration
 
-You need to set up a language client for your editor to use definition/reference/hover/... and for some advanced cquery features some extension is needed.
+You need to set up a language client for your editor to use definition/reference/hover/... and for some advanced ccls features some extension is needed.
 
 ## [[Initialization options]]
 

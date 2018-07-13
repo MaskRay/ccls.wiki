@@ -4,7 +4,7 @@
   * GCC 7 or higher (`optional,string_view` require libstdc++7 or higher)
   * MSVC 2017 or higher (included with VS2017 Build Tools)
 
-See [[Getting-started]] for simple cmake build instructions.
+See [[Getting-started]] for recommended configuration options for common systems.
 
 You may append `-G Ninja -DCMAKE_CXX_LINK_FLAGS=-fuse-ld=lld -DCMAKE_CXX_COMPILER=clang++`
 
@@ -17,12 +17,12 @@ are not supported at the moment.
 
 * `-DCMAKE_BUILD_TYPE=(Debug|MinSizeRel|Release|RelWithDebInfo)`
 
-  Default: Release  
+  Default: Release
   Set the build type. The most important ones are Debug and Release.
 
 * `-DSYSTEM_CLANG=(ON|OFF)`
 
-  Default: ON  
+  Default: ON
   Enable `SYSTEM_CLANG` if you want to link ccls against a system/local Clang instead of downloading Clang from releases.llvm.org during the configure process.
 
   ```
@@ -33,7 +33,7 @@ are not supported at the moment.
 * `-DCLANG_USE_BUNDLED_LIBC++=on`
 
   `clang+llvm*` downloaded from releases.llvm.org also provides libc++ libraries.
-  If your `libstdc++` is too old, you can use `libc++` in the bundled clang+llvm archive:
+  This can be used on FreeBSD, but probably does not work on Linux due to conflict of libstdc++ (linked by clang+llvm libraries) and libc++.
 
   ```zsh
   # If your clang++ is old, you may rerun this command with clang++ replaced to

@@ -4,15 +4,17 @@ First of all, use a Debug [[Build]]. It is compiled with `-O0 -g` while the defa
 
 `--log-file=/tmp/cc.log`
 
-### Dump LSP requests/responses
+### stderr
 
-Alternatively, enable logs and pass the `--log-all-to-stderr` option to the ccls executable (`bin/ccls --log-file=/tmp/cc.log --log-all-to-stderr`). You can find stderr output in:
+You can find stderr output in:
 
 * LanguageClient-neovim: `/tmp/LanguageServer.log` (default)
 * Emacs lsp-mode: `*lsp-ccls stderr*` buffer. They will also go to `*message*` buffer if `(setq lsp-print-io t)`
 * VSCode: TODO
 
-You can also use sysdig on Linux:
+### Dump LSP requests/responses
+
+Use sysdig on Linux:
 ```zsh
 sudo sysdig -As999 --unbuffered -p '%evt.type %proc.name %evt.buffer' "proc.exe contains ccls and fd.type=pipe" | egrep -v '^Content|^$'
 ```
