@@ -56,7 +56,7 @@ are not supported at the moment.
 
 * `-DUSE_SHARED_LLVM=on`
 
-  Link against `libLLVM.so` instead of `libLLVMSupport.a libLLVMDemangle.a ...`
+  Link against `libLLVM.so` instead of `libLLVMSupport.a libLLVMDemangle.a ...` This makes linking faster and the executable significantly smaller.
 
 ## Windows
 
