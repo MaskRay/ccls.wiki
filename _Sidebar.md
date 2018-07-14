@@ -8,4 +8,5 @@
   - [[Emacs]]
   - [[Neovim]]
   - [[Vim]]
+  - [[Visual Studio Code]]
 * [[Debugging]]
