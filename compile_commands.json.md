@@ -99,6 +99,15 @@ yes '' | make config
 bear make -j bzImage modules
 ```
 
+### musl
+
+```zsh
+mkdir Debug; cd Debug
+../configure --enable-optimize=no --enable-debug --prefix=~/.local/stow/musl
+bear make -j
+cd ..; ln -s Debug/compile_commands.json
+```
+
 ## Misc
 
 `compile_commands.json` should reside in the project root. Set the initialization option `compilationDatabaseDirectory` for an alternative directory containing `compile_commands.json`.

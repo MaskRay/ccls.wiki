@@ -55,9 +55,12 @@ To turn on ccls for all C/C++ modes:
       (lsp-ccls-enable)
     (user-error nil)))
 
-  (use-package ccls
-    :commands lsp-ccls-enable
-    :init (add-hook 'c-mode-common-hook #'ccls//enable))
+(use-package ccls
+  :commands lsp-ccls-enable
+  :init
+  (add-hook 'c-common-hook #'ccls//enable)
+  (add-hook 'c++-common-hook #'ccls//enable)
+  )
 ;; Also see lsp-project-whitelist lsp-project-blacklist ccls-root-matchers
 ```
 
