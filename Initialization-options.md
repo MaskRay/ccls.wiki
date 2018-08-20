@@ -2,7 +2,7 @@ You need to configure your language client plugin to send initialization options
 ```json
 {
   "initializationOptions": {
-    "cacheDirectory": "/tmp/ccls",
+    "cacheDirectory": "/tmp/ccls"
   }
 }
 ```
