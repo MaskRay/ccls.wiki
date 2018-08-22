@@ -71,10 +71,10 @@ or any other
 ### Custom cross references
 
 ```vim
-nn xb :call LanguageClient#findLocations({'method':'$ccls/inheritanceHierarchy','flat':v:true,'level':3,'derived':v:false})<cr>
-nn xd :call LanguageClient#findLocations({'method':'$ccls/inheritanceHierarchy','flat':v:true,'level':3,'derived':v:true})<cr>
-nn xe :call LanguageClient#findLocations({'method':'$ccls/callers'})<cr>
-nn xv :call LanguageClient#findLocations({'method':'$ccls/vars'})<cr>
-nn xV :call LanguageClient#findLocations({'method':'$ccls/vars','kind':1})<cr>
+nn <silent> xb :call LanguageClient#findLocations({'method':'$ccls/inheritanceHierarchy','flat':v:true,'levels':3,'derived':v:false})<cr>
+nn <silent> xd :call LanguageClient#findLocations({'method':'$ccls/inheritanceHierarchy','flat':v:true,'levels':3,'derived':v:true})<cr>
+nn <silent> xe :call LanguageClient#findLocations({'method':'$ccls/callers'})<cr>
+nn <silent> xv :call LanguageClient#findLocations({'method':'$ccls/vars'})<cr>
+nn <silent> xV :call LanguageClient#findLocations({'method':'$ccls/vars','kind':1})<cr>
 nn xx x
 ```

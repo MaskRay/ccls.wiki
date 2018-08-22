@@ -112,6 +112,8 @@ Check https://github.com/emacs-lsp/lsp-ui for a supplement of lsp-mode. It provi
 
 ![references + hydra](https://ptpb.pw/fhWh.jpg)
 
+Refer to [MaskRay's doom-emacs configuration](https://github.com/MaskRay/Config/blob/master/home/.config/doom/modules/private/my-cc/autoload.el) for fine-grained `textDocument/references` (different roles: Read/Write/Dynamic/...)
+
 ### Symbol highlight
 
 The identifier (or user-defined operator) at point is highlighted with its other references. If you build trunk libclang, the references will be differentiated for different usage: read/write.
@@ -141,6 +143,19 @@ Aside from definitions/references/workspace symbol, ccls provides some LSP exten
 (lsp-ui-peek-find-custom 'base "$ccls/base")
 (lsp-ui-peek-find-custom 'callers "$ccls/callers")
 (lsp-ui-peek-find-custom 'random "$ccls/random") ;; jump to a random declaration
+```
+
+There are flattened versions of hierarchies with `:flat t`:
+
+```elisp
+(defun ccls/bases ()
+  (interactive)
+  (lsp-ui-peek-find-custom 'base "$ccls/inheritanceHierarchy"
+                           (append (lsp--text-document-position-params) '(:flat t :level 3))))
+(defun ccls/derived ()
+  (interactive)
+  (lsp-ui-peek-find-custom 'derived "$ccls/inheritanceHierarchy"
+                           (append (lsp--text-document-position-params) '(:flat t :level 3 :derived t))))
 ```
 
 ### Documentation (comments)
