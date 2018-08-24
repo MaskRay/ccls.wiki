@@ -6,7 +6,7 @@
   - [[FAQ]]
 * Editor configuration
   - [[Emacs]]
-  - [[Neovim]]
-  - [[Vim]]
+  - [[LanguageClient-neovim]]
+  - [[vim-lsp]]
   - [[Visual Studio Code]]
 * [[Debugging]]
