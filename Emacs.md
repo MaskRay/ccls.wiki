@@ -1,8 +1,8 @@
-1. See [[Getting started]] to build the `bin/ccls` executable
-1. Install [lsp-mode](https://github.com/emacs-lsp/lsp-mode)
-2. Install [emacs-ccls](https://github.com/MaskRay/emacs-ccls) and [configure](#configure) it
-3. Open a source file where either [[.ccls|Getting-started#ccls]] or [[compile_commands.json]] is in the project root (it may work without them, though not recommended)
-4. `M-x lsp-ccls-enable`. Don't invoke `M-x lsp-mode`. `lsp-ccls-enable` will turn on `lsp-mode` for you
+1. See [[Getting started]] to build the `ccls` executable
+2. Install [lsp-mode](https://github.com/emacs-lsp/lsp-mode)
+3. Install [emacs-ccls](https://github.com/MaskRay/emacs-ccls) and [configure](#configure) it
+4. Open a source file where either [[.ccls|Getting-started#ccls]] or [[compile_commands.json]] is in the project root (it may work without them, though not recommended)
+5. `M-x lsp-ccls-enable`. Don't invoke `M-x lsp-mode`. `lsp-ccls-enable` will turn on `lsp-mode` for you
 
 ### Install [emacs-ccls](https://github.com/MaskRay/emacs-ccls)
 

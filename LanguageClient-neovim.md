@@ -1,7 +1,6 @@
-## [[Getting started]]
-
-## Install [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
-Need [vim-plug](https://github.com/junegunn/vim-plug#unix-1)
+1. See [[Getting started]] to build the `ccls` executable
+2. Install [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
+   You may use the plugin manager [vim-plug](https://github.com/junegunn/vim-plug#unix-1)
 
 ### /home/YOUR_USERNAME/.config/nvim/init.vim
 ```vim
@@ -85,14 +84,24 @@ nn <silent> xV :call LanguageClient#findLocations({'method':'$ccls/vars','kind':
 nn xx x
 ```
 
-Bases: base classes/overridden methods/specialized from
-![$ccls/inheritanceHierarchy flat:t derived:false](https://ptpb.pw/ph3W.jpg)
+`$ccls/inheritanceHierarchy flat:t derived:false`: base classes/overridden methods/specialized from
 
-Derived
-![$ccls/inheritanceHierarchy flat:t derived:true](https://ptpb.pw/sSkt.jpg)
+![$ccls/inheritanceHierarchy flat:t derived:false](https://ptpb.pw/pEDL.jpg)
 
-![$ccls/callers](https://ptpb.pw/U0xJ.jpg)
+`$ccls/inheritanceHierarchy flat:t derived:true`
 
-![$ccls/vars](https://ptpb.pw/1mCm.jpg)
+![$ccls/inheritanceHierarchy flat:t derived:true](https://ptpb.pw/QgCd.jpg)
 
-![$ccls/memberHierarchy flat:t](https://ptpb.pw/FSYc.jpg)
+`$ccls/callers`: callers of a function
+
+![$ccls/callers](https://ptpb.pw/2RDi.jpg)
+
+The more general `$ccls/callHierarchy` has not been implemented by a Vim plugin.
+
+`$ccls/vars`: instances of a type
+
+![$ccls/vars](https://ptpb.pw/peyX.jpg)
+
+`$ccls/memberHierarchy flat:t`: fields of a struct/class/union/...
+
+![$ccls/memberHierarchy flat:t](https://ptpb.pw/V8WR.jpg)
