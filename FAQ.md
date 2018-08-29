@@ -1,5 +1,8 @@
 ### Some C/C++ headers are not recognized
 
+#### Make sure company-lsp is used
+<kbd>M-x</kbd> `company-diag`, make sure`Used backend:` includes `company-lsp`. 
+
 There are at least three sets of implicit include paths. They take effect without your `-I` option in `.ccls` or `compile_commands.json`
 
 ```c++
