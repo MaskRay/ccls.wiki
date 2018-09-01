@@ -23,7 +23,7 @@ call plug#end()
 nvim +PlugInstall +UpdateRemotePlugins +qa
 ```
 
-### /home/YOUR_USERNAME/.config/nvim/settings.json
+`~/.config/nvim/settings.json`
 ```json
 {
         "initializationOptions": {
@@ -32,7 +32,7 @@ nvim +PlugInstall +UpdateRemotePlugins +qa
 }
 ```
 
-### /home/YOUR_USERNAME/.config/nvim/init.vim
+`~/.config/nvim/init.vim`
 ```vim
 let g:LanguageClient_serverCommands = {
     \ 'cpp': ['ccls', '--log-file=/tmp/cq.log'],
