@@ -266,6 +266,21 @@ For the long story, refer to the corresponding [emacs-devel thread](https://list
 
 ![$ccls/inheritanceHierarchy](https://ptpb.pw/JkyT.gif)
 
+### `ccls-navigate`
+
+Think of them as `sp-{down,previous,next,down}-sexp` for C/C++, roughly movement among declarations.
+
+```elisp
+(ccls-navigate "D") ;; roughly sp-down-sexp
+(ccls-navigate "L")
+(ccls-navigate "R")
+(ccls-navigate "U")
+```
+
+https://www.reddit.com/r/emacs/comments/9dg13i/cclsnavigate_semantic_navigation_for_cc/
+
+![](https://ptpb.pw/HXtM.gif)
+
 ### Misc
 
 For out-of-band changes to the files in the workspace that are not made in the LSP client (e.g. git pull), call
