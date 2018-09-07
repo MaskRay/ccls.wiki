@@ -73,8 +73,6 @@ nn <silent> xl :call LanguageClient#findLocations({'method':'$ccls/navigate','di
 ### Custom cross references
 
 ```vim
-" one-level base
-nn <silent> xB :call LanguageClient#findLocations({'method':'$ccls/base'})<cr>
 " bases of up to 3 levels
 nn <silent> xb :call LanguageClient#findLocations({'method':'$ccls/inheritanceHierarchy','flat':v:true,'levels':3,'derived':v:false})<cr>
 " derived of up to 3 levels

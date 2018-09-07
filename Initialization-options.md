@@ -51,6 +51,13 @@ You usually want to use `index.multiVersionBlacklist` to exclude system headers.
 }
 ```
 
+## `index.onChange`: re-index for every change
+
+It is `false` by default which means to re-index when a document is saved.
+Set it to `true` to re-index for every change to a document.
+
+The performance will suffer a lot.
+
 ## `cacheFormat`: serialization format of cache files
 
 Two cache serialization formats are supported.

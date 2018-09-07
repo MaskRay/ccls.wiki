@@ -165,7 +165,7 @@ ccls will save a file in `cacheDirectory`:
 * <code>extern int <kbd>a</kbd>;</code> If `ReferenceContext.includeDeclaration` is true, the definition and declarations are also listed.
 * If no references is found but the point is on the first line, list `#include` lines referencing current file.
 
-### `$ccls/base`
+### `$ccls/memberHierarchy flat:true derived:false`
 
 * <code>struct <kbd>A</kbd>:B{void <kbd>f</kbd>()override;};</code> lists `B` or `B::f()`
 

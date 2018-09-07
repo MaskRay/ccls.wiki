@@ -133,13 +133,11 @@ For a symbol named `Name::FooBar`, all of `FooBar`, `foo bar`, `nafoba` find the
 
 Aside from definitions/references/workspace symbol, ccls provides some LSP extensions that find base/derived classes/methods, vars of a type, callers of a function. You may call:
 ```elisp
-(lsp-find-custom "$ccls/base")
 (lsp-find-custom "$ccls/callers")
-; Use lsp-goto-implementation or lsp-ui-peek-find-implementation for derived types/functions
 (lsp-find-custom "$ccls/vars")
+; Use lsp-goto-implementation or lsp-ui-peek-find-implementation for derived types/functions
 
 ;; Alternatively, use lsp-ui-peek interface
-(lsp-ui-peek-find-custom 'base "$ccls/base")
 (lsp-ui-peek-find-custom 'callers "$ccls/callers")
 
 (defun ccls/vars (kind) (lsp-ui-peek-find-custom 'vars "$ccls/vars" (plist-put (lsp--text-document-position-params) :kind kind)))
