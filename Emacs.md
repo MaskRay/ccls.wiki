@@ -133,48 +133,49 @@ For a symbol named `Name::FooBar`, all of `FooBar`, `foo bar`, `nafoba` find the
 
 Aside from definitions/references/workspace symbol, ccls provides some LSP extensions that find base/derived classes/methods, vars of a type, callers of a function. You may call:
 ```elisp
-(lsp-find-custom "$ccls/callers")
+;; direct callers
+(lsp-find-custom "$ccls/call")
+;; callers up to 2 levels
+(lsp-find-custom "$ccls/call" '(:levels 2))
+;; direct callees
+(lsp-find-custom "$ccls/call" '(:callee t))
+
 (lsp-find-custom "$ccls/vars")
 ; Use lsp-goto-implementation or lsp-ui-peek-find-implementation for derived types/functions
 
 ;; Alternatively, use lsp-ui-peek interface
-(lsp-ui-peek-find-custom 'callers "$ccls/callers")
+(lsp-ui-peek-find-custom 'caller "$ccls/call")
+(lsp-ui-peek-find-custom 'callee "$ccls/call" '(:callee t))
 
-(defun ccls/vars (kind) (lsp-ui-peek-find-custom 'vars "$ccls/vars" (plist-put (lsp--text-document-position-params) :kind kind)))
+(defun ccls/vars (kind) (lsp-ui-peek-find-custom 'vars "$ccls/vars" `(:kind ,kind)))
 (ccls/vars 3) ;; field or local variable
 (ccls/vars 1) ;; field
 (ccls/vars 4) ;; parameter
 ```
 
-There are flattened versions of hierarchies with `:flat t`:
+Recommended helpers:
 
 ```elisp
-(defun ccls/bases ()
+(defun ccls/callee ()
   (interactive)
-  (lsp-ui-peek-find-custom 'base "$ccls/inheritanceHierarchy"
-                           (append (lsp--text-document-position-params) '(:flat t :level 3))))
-(defun ccls/derived ()
+  (lsp-ui-peek-find-custom 'callee "$ccls/call" '(:callee t)))
+(defun ccls/caller ()
   (interactive)
-  (lsp-ui-peek-find-custom 'derived "$ccls/inheritanceHierarchy"
-                           (append (lsp--text-document-position-params) '(:flat t :level 3 :derived t))))
+  (lsp-ui-peek-find-custom 'caller "$ccls/call"))
+(defun ccls/vars (kind)
+  (lsp-ui-peek-find-custom 'vars "$ccls/vars" `(:kind ,kind)))
+(defun ccls/base (level)
+  (lsp-ui-peek-find-custom 'base "$ccls/inheritance" `(:level ,level)))
+(defun ccls/derived (level)
+  (lsp-ui-peek-find-custom 'derived "$ccls/inheritance" `(:level ,level :derived t)))
+(defun ccls/member ()
+  (interactive)
+  (lsp-ui-peek-find-custom 'member "$ccls/member"))
+
+;; ccls/vars ccls/base ccls/derived have a parameter while others are interactive.
 ```
 
 Hierarchies provide a flattened xref interface:
-
-```elisp
-(defun ccls/bases ()
-  (interactive)
-  (lsp-ui-peek-find-custom 'base "$ccls/inheritanceHierarchy"
-                           (append (lsp--text-document-position-params) '(:flat t :level 3))))
-(defun ccls/derived ()
-  (interactive)
-  (lsp-ui-peek-find-custom 'derived "$ccls/inheritanceHierarchy"
-                           (append (lsp--text-document-position-params) '(:flat t :level 3 :derived t))))
-(defun ccls/members ()
-  (interactive)
-  (lsp-ui-peek-find-custom 'base "$ccls/memberHierarchy"
-                           (append (lsp--text-document-position-params) '(:flat t))))
-```
 
 ### Documentation (comments)
 
@@ -249,20 +250,20 @@ For the long story, refer to the corresponding [emacs-devel thread](https://list
 ### Call/member/inheritance Hierarchies
 
 `M-x ccls-member-hierarchy`
-![$ccls/memberHierarchy](https://ptpb.pw/iOSt.gif)
+![$ccls/member hierarchy:true](https://ptpb.pw/iOSt.gif)
 
 ```elisp
 (ccls-call-hierarchy nil) ; caller hierarchy
 (ccls-call-hierarchy t) ; callee hierarchy
 ```
-![$ccls/callHierarchy](https://ptpb.pw/Dv8K.gif)
+![$ccls/call](https://ptpb.pw/Dv8K.gif)
 
 ```elisp
 (ccls-inheritance-hierarchy nil) ; base hierarchy
 (ccls-inheritance-hierarchy t) ; derived hierarchy
 ```
 
-![$ccls/inheritanceHierarchy](https://ptpb.pw/JkyT.gif)
+![$ccls/inheritance hierarchy:true](https://ptpb.pw/JkyT.gif)
 
 ### `ccls-navigate`
 

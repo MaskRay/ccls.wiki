@@ -73,36 +73,44 @@ nn <silent> xl :call LanguageClient#findLocations({'method':'$ccls/navigate','di
 ### Custom cross references
 
 ```vim
+" bases
+nn <silent> xb :call LanguageClient#findLocations({'method':'$ccls/inheritance'})<cr>
 " bases of up to 3 levels
-nn <silent> xb :call LanguageClient#findLocations({'method':'$ccls/inheritanceHierarchy','flat':v:true,'levels':3,'derived':v:false})<cr>
+nn <silent> xB :call LanguageClient#findLocations({'method':'$ccls/inheritance','levels':3})<cr>
 " derived of up to 3 levels
-nn <silent> xd :call LanguageClient#findLocations({'method':'$ccls/inheritanceHierarchy','flat':v:true,'levels':3,'derived':v:true})<cr>
-nn <silent> xe :call LanguageClient#findLocations({'method':'$ccls/callers'})<cr>
-nn <silent> xm :call LanguageClient#findLocations({'method':'$ccls/memberHierarchy','flat':v:true})<cr>
-nn <silent> xt :call LanguageClient#textDocument_typeDefinition()<cr>
-nn <silent> xv :call LanguageClient#findLocations({'method':'$ccls/vars'})<cr>
-nn <silent> xV :call LanguageClient#findLocations({'method':'$ccls/vars','kind':1})<cr>
+nn <silent> xd :call LanguageClient#findLocations({'method':'$ccls/inheritance','derived':v:true})<cr>
+" derived of up to 3 levels
+nn <silent> xD :call LanguageClient#findLocations({'method':'$ccls/inheritance','derived':v:true,'levels':3})<cr>
+
+" caller
+nn <silent> xc :call LanguageClient#findLocations({'method':'$ccls/call'})<cr>
+" callee
+nn <silent> xC :call LanguageClient#findLocations({'method':'$ccls/call','callee':v:true})<cr>
+
+" $ccls/member
+nn <silent> xm :call LanguageClient#findLocations({'method':'$ccls/member'})<cr>
+
 nn xx x
 ```
 
-`$ccls/inheritanceHierarchy flat:t derived:false`: base classes/overridden methods/specialized from
+`$ccls/inheritance derived:false`: base classes/overridden methods/specialized from
 
-![$ccls/inheritanceHierarchy flat:t derived:false](https://ptpb.pw/pEDL.jpg)
+![$ccls/inheritanceHierarchy derived:false](https://ptpb.pw/pEDL.jpg)
 
-`$ccls/inheritanceHierarchy flat:t derived:true`
+`$ccls/inheritance derived:true`
 
-![$ccls/inheritanceHierarchy flat:t derived:true](https://ptpb.pw/QgCd.jpg)
+![$ccls/inheritanceHierarchy derived:true](https://ptpb.pw/QgCd.jpg)
 
-`$ccls/callers`: callers of a function
+`$ccls/call`: callers/callees of a function
 
 ![$ccls/callers](https://ptpb.pw/2RDi.jpg)
-
-The more general `$ccls/callHierarchy` has not been implemented by a Vim plugin.
 
 `$ccls/vars`: instances of a type
 
 ![$ccls/vars](https://ptpb.pw/peyX.jpg)
 
-`$ccls/memberHierarchy flat:t`: fields of a struct/class/union/...
+`$ccls/member`: fields of a struct/class/union/...
 
-![$ccls/memberHierarchy flat:t](https://ptpb.pw/V8WR.jpg)
+![$ccls/member](https://ptpb.pw/V8WR.jpg)
+
+There are also hierarchical views of `$ccls/call` `$ccls/inheritance` `$ccls/member` (see the Emacs page) but they have not been implemented by a Vim plugin.
