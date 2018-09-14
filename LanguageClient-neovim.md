@@ -77,7 +77,7 @@ nn <silent> xl :call LanguageClient#findLocations({'method':'$ccls/navigate','di
 nn <silent> xb :call LanguageClient#findLocations({'method':'$ccls/inheritance'})<cr>
 " bases of up to 3 levels
 nn <silent> xB :call LanguageClient#findLocations({'method':'$ccls/inheritance','levels':3})<cr>
-" derived of up to 3 levels
+" derived
 nn <silent> xd :call LanguageClient#findLocations({'method':'$ccls/inheritance','derived':v:true})<cr>
 " derived of up to 3 levels
 nn <silent> xD :call LanguageClient#findLocations({'method':'$ccls/inheritance','derived':v:true,'levels':3})<cr>

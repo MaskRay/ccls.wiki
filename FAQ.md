@@ -165,7 +165,7 @@ ccls will save a file in `cacheDirectory`:
 * <code>extern int <kbd>a</kbd>;</code> If `ReferenceContext.includeDeclaration` is true, the definition and declarations are also listed.
 * If no references is found but the point is on the first line, list `#include` lines referencing current file.
 
-### `$ccls/memberHierarchy flat:true derived:false`
+### `$ccls/member derived:false`
 
 * <code>struct <kbd>A</kbd>:B{void <kbd>f</kbd>()override;};</code> lists `B` or `B::f()`
 
@@ -178,20 +178,20 @@ ccls will save a file in `cacheDirectory`:
 * <code><kbd>A</kbd> <kbd>a</kbd>;</code> lists all instances of user-defined `A`.
 * <code>int <kbd>i</kbd>;</code> lists all instances of `int`.
 
-### [`$ccls/callHierarchy`](https://github.com/MaskRay/ccls/blob/master/src/messages/ccls_callHierarchy.cc)
+### [`$ccls/call`](https://github.com/MaskRay/ccls/blob/master/src/messages/ccls_call.cc)
 
 ```elisp
 (ccls-call-hierarchy nil) ; caller hierarchy
 (ccls-call-hierarchy t)   ; callee hierarchy
 ```
 
-### [`$ccls/inheritanceHierarchy`](https://github.com/MaskRay/ccls/blob/master/src/messages/ccls_inheritanceHierarchy.cc)
+### [`$ccls/inheritance`](https://github.com/MaskRay/ccls/blob/master/src/messages/ccls_inheritance.cc)
 
 ```elisp
 (ccls-inheritance-hierarchy nil) ; base hierarchy
 (ccls-inheritance-hierarchy t)   ; derived hierarchy
 ```
 
-### [`$ccls/memberHierarchy`](https://github.com/MaskRay/ccls/blob/master/src/messages/ccls_memberHierarchy.cc)
+### [`$ccls/member`](https://github.com/MaskRay/ccls/blob/master/src/messages/ccls_member.cc)
 
 Recursively list members of a record type. 😂 nobody has implemented vscode-ccls UI for the feature. Help wanted!
