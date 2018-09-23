@@ -70,7 +70,7 @@ nn <silent> xl :call LanguageClient#findLocations({'method':'$ccls/navigate','di
 
 ![](https://ptpb.pw/89Y2.gif)
 
-### Custom cross references
+### Cross reference extensions
 
 ```vim
 " bases
@@ -88,6 +88,11 @@ nn <silent> xc :call LanguageClient#findLocations({'method':'$ccls/call'})<cr>
 nn <silent> xC :call LanguageClient#findLocations({'method':'$ccls/call','callee':v:true})<cr>
 
 " $ccls/member
+" nested classes / types in a namespace
+nn <silent> xs :call LanguageClient#findLocations({'method':'$ccls/member','kind':2})<cr>
+" member functions / functions in a namespace
+nn <silent> xf :call LanguageClient#findLocations({'method':'$ccls/member','kind':3})<cr>
+" member variables / variables in a namespace
 nn <silent> xm :call LanguageClient#findLocations({'method':'$ccls/member'})<cr>
 
 nn xx x
