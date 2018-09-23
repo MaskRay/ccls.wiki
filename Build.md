@@ -124,9 +124,9 @@ The cmake build system is expected to find these files:
 # libclangIndex.so
 ~/llvm/Release/lib/libclangIndex.so
 # -resource-dir
-~/llvm/release/lib/clang/7.0.0
+~/llvm/Release/lib/clang/7.0.0
 # clang+llvm libraries
-~/llvm/release/lib/libclangDriver.so
-~/llvm/release/lib/libLLVMSupport.so
+~/llvm/Release/lib/libclangDriver.so
+~/llvm/Release/lib/libLLVMSupport.so
 ...
 ```
