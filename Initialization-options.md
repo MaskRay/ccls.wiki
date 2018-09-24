@@ -90,6 +90,10 @@ You usually want to use `index.multiVersionBlacklist` to exclude system headers.
 }
 ```
 
+## `index.initialBlacklist`
+
+Files that should not be loaded on initialization, but will still be indexed after you open them.
+
 ## `index.onChange`: re-index for every change
 
 Default: `false`
