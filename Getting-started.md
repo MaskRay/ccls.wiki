@@ -6,7 +6,8 @@
 
 ### Build the ccls language server
 
-* On Linux, building requires libstdc++ shipped with GCC > 7.0 for C++17 header files, even if you use clang++.
+* cmake >= 3.8 for C++17 support
+* On Linux, building requires libstdc++ shipped with GCC >= 7.3 for C++17 header files, even if you use clang++.
 * Mac OS X >= 10.12, older versions do not provide `shared_mutex` in libc++
 
 Below are quick commands for the impatient. Detailed instructions can be found at [[Build]].
@@ -21,7 +22,7 @@ cmake --build Release
 
 The executable is at `Release/ccls`.
 
-You may use `-DSYSTEM_CLANG=on` if you have clang and llvm installed somewhere.
+You may use `-DSYSTEM_CLANG=on` if you have clang and llvm installed somewhere (can be a releases.llvm.org prebuilt archive, not necessarily installed via the system package manager).
 But caution is that you need to identify whether the clang library is compiled with `-DLLVM_ENABLE_RTTI=on`
 
 * Arch Linux
