@@ -52,7 +52,7 @@ If you use other editors not listed there (LSP decouples servers and clients, so
 
 If your project has subprojects (e.g. separate repos), some setup in your editor is needed for proper root detection: https://github.com/MaskRay/ccls/wiki/FAQ#project-root-detection
 
-#### [[compile_commands.json]] (Best)
+#### [[compile_commands.json]]
 
 Remember to copy/symlink it to the project root.
 
@@ -81,6 +81,12 @@ Example `.ccls`:
 Note:
 `.ccls` does not do *word splitting* or *command substitution* for you,
 you cannot use space-separated arguments like `%cpp -std=gnu++14 -pthread`
+
+#### No `.ccls` or `compile_commands.json`
+
+If neither file exists, ccls assumes there is an imaginary `.ccls` with one line: `%clang`.
+
+This is convenient for trying out a one-file project. `git init` to let the language client know it is a project, e.g. `cd /tmp; mkdir c; cd c; git init; touch a.cc`
 
 ### Windows
 

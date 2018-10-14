@@ -32,7 +32,17 @@ let g:LanguageClient_settingsPath = '/home/YOUR_USERNAME/.config/nvim/settings.j
 let g:LanguageClient_hasSnippetSupport = 0
 ```
 
-Make sure you have `.ccls` or [[compile_commands.json]] in your project root. Open a file in the project, run `:LanguageClientStart`.
+First example:
+
+```zsh
+cd /tmp; mkdir c; cd c
+git init  # let LanguageClient-neovim know this is a project
+echo '#include <stddef.h>\nint main() {}' > a.cc
+nvim a.cc
+# :LanguageClientStart
+```
+
+For a larger project, you'll need [[.ccls|Getting-started#ccls]] or [[compile_commands.json]] in your project root.
 
 These features will work out-of-the-box.
 

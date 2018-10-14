@@ -23,6 +23,8 @@ bear make
 # generates compile_commands.json
 ```
 
+### [compiledb](https://github.com/nickdiego/compiledb)
+
 ### [scan-build](https://github.com/rizsotto/scan-build)
 
 scan-build is a python package that can generate a compilation database for clang tooling (uses Bear as a backend). This too can be used for any project based on a `Makefile`.
