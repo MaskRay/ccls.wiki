@@ -86,11 +86,13 @@ For 2, one possible way is use MSYS2, in MSYS2 MinGW 64-bit shell:
 pacman -S mingw-w64-x86_64-clang mingw-w64-x86_64-jq mingw-w64-x86_64-ninja mingw-w64-x86_64-ncurses
 mkdir build
 cd build
-cmake .. -G Ninja  -DSYSTEM_CLANG=ON
+cmake .. -G Ninja  -DSYSTEM_CLANG=ON -DCMAKE_CXX_FLAGS=-D__STDC_FORMAT_MACROS
 cmake --build  .
 ```
 
 Building ccls with MSVC 2017 and locally built LLVM+Clang on Windows does not work right now, contributions welcome.
+
+`-D__STDC_FORMAT_MACROS` is because otherwise `mingw-w64-headers/crt/inttypes.h` does not define `PRIu64`.
 
 ## Link against clang+llvm libraries compiled from source
 
