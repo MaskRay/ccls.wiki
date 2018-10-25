@@ -5,6 +5,8 @@
 5. Open a source file where either [[.ccls|Getting-started#ccls]] or [[compile_commands.json]] is in the project root (it may work without them, though not recommended)
 6. `M-x lsp-ccls-enable`. Don't invoke `M-x lsp-mode`. `lsp-ccls-enable` will turn on `lsp-mode` for you
 
+Alternatively, you may install https://github.com/joaotavora/eglot
+
 ### Install [emacs-ccls](https://github.com/MaskRay/emacs-ccls)
 
 https://melpa.org/#/ccls
