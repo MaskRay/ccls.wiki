@@ -182,7 +182,9 @@ Specify `hierarchy:true` to enable hierarchical view.
 
 ### [`$ccls/inheritance`](https://github.com/MaskRay/ccls/blob/master/src/messages/ccls_inheritance.cc)
 
-Find base classes/overriden functions. If parameter `derived:true` is specified, find derived classes/functions instead.
+Find base classes/overriden functions. If parameter `derived:true` is specified, find derived classes/functions instead. 
+It also works fine for jumping between primary template and partial specialization.
+
 
 Specify `hierarchy:true` to enable hierarchical view.
 
