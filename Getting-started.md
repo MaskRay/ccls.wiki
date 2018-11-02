@@ -99,6 +99,15 @@ If your project is compiled with MSVC, you may change the compiler driver (`%cla
 
 See https://clang.llvm.org/docs/MSVCCompatibility.html
 
+### Standalone mode
+
+ccls indexer can be used standalone. The following command indexes the project and creates `~/llvm/.ccls-cache/`.
+If you have `clang.extraArgs`, make sure your client uses the same initialization option, otherwise cflags mismatch will cause re-indexing.
+
+```zsh
+ccls -index ~/llvm -init='{"clang":{"extraArgs": ["--gcc-toolchain=/usr"]}}'
+```
+
 ### Cases
 
 On a laptop with one (i7-6600U CPU @ 2.60GHz, hyper-threading, `nproc`=4), 4 indexers.
