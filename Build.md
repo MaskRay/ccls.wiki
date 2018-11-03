@@ -103,15 +103,13 @@ Building ccls with MSVC 2017 and locally built LLVM+Clang on Windows does not wo
 
 MaskRay's config (building trunk LLVM at `~/llvm/Release/`):
 
-```
-cd
+```zsh
 git clone https://git.llvm.org/git/llvm.git
-cd llvm/tools
-git clone https://git.llvm.org/git/clang.git
-cd ~/llvm
+git clone https://git.llvm.org/git/clang.git llvm/tools/clang
+cd llvm
 # create a build directory named `Release/`
-cmake -H. -BRelease -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_C_COMPILER=clang -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DBUILD_SHARED_LIBS=ON -DLLVM_ENABLE_LLD=ON -DLLVM_TARGETS_TO_BUILD=X86
-ninja -C Release clangIndex clangTooling
+cmake -H. -BRelease -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DLLVM_ENABLE_LLD=ON -DLLVM_TARGETS_TO_BUILD=X86
+ninja -C Release clangFormat clangIndex clangTooling
 ```
 
 * Remove `LLVM_ENABLE_LLD` if you don't have lld (a much faster linker than bfd/gold) installed
