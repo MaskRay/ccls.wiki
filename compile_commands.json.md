@@ -86,7 +86,7 @@ cat <<e
 e
 ```
 
-An example to scrub Intel C++ Compiler options:
+An example to scrub Intel C++ Compiler options (or, even easier, check out `clang.excludeArgs` in the [Initialization options](https://github.com/MaskRay/ccls/wiki/Initialization-options)):
 ```zsh
 #!/usr/bin/env python3
 import json
