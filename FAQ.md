@@ -44,7 +44,7 @@ If you want the ccls binary at a specific location use a symlink - do not move t
 If you want to specify additional search paths:
 
 * `print '%clang\n%cpp -std=gnu++17\n-isystem/tmp/include' > .ccls`
-* emacs-ccls: `(setq ccls-extra-init-params '(:clang (:extraArgs ["-isystem", "/tmp/include"])))`
+* emacs-ccls: `(setq ccls-extra-init-params '(:clang (:extraArgs ["-isystem" "/tmp/include"])))`
 
 ### `-std=c++1z` `-std=c++17` `bits/unordered_map.h`
 
