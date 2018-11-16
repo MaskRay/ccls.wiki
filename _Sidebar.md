@@ -10,3 +10,4 @@
   - [[vim-lsp]]
   - [[Visual Studio Code]]
 * [[Debugging]]
+* [[Client feature table]]
