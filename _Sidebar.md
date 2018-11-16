@@ -11,3 +11,4 @@
   - [[Visual Studio Code]]
 * [[Debugging]]
 * [[Client feature table]]
+* [[LSP]]
