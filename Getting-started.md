@@ -75,6 +75,8 @@ Example `.ccls`:
 %clang
 %c -std=gnu11
 %cpp -std=gnu++14
+%objective-c %objective-cpp -DGNUSTEP
+%c %cpp -DFOO
 -pthread
 
 # Includes
