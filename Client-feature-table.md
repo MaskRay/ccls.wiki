@@ -9,7 +9,7 @@
 | onTypeFormatting           | ✓               | ✓             | ✓               |           |             |       |           |
 | semanticHighlight          | ✓               | ✓             | ✓               |           |             |       |           |
 | Custom Location[] requests | ✓               | Partial       |                 |           | ✓           |       |           |
-| Hierarchical Symbol        | ✓               |               |                 |           |             |       |           |
+| Hierarchical Symbol        | ✓               | ✓             |                 |           |             |       |           |
 
 * `LC` for Language Client.
 * Atom IDE: [atom-ide-ccls]
