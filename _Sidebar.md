@@ -6,6 +6,7 @@
   - [[FAQ]]
 * Editor configuration
   - [[Emacs]]
+  - [[coc.nvim]]
   - [[LanguageClient-neovim]]
   - [[vim-lsp]]
   - [[Visual Studio Code]]
