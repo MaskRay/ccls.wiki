@@ -1,7 +1,7 @@
 * CMake 3.8 or higher
 * C++ Compiler with C++17 support:
   * Clang 5 or higher
-  * GCC 7.3 or higher (`optional,string_view` require libstdc++7 or higher)
+  * GCC 7.2 or higher (`optional,string_view` require libstdc++7 or higher)
   * MSVC 2017 or higher (included with VS2017 Build Tools)
 
 See [[Getting-started]] for recommended configuration options for common systems.
