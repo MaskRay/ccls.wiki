@@ -1,3 +1,7 @@
+### `.ccls-cache/`
+
+The cache directory is `.ccls-cache/` by default. It can be shared among different clients. You may add `.ccls-cache` to the global gitignore file `~/.config/git/ignore`
+
 ### Does it support `compile_flags.txt`?
 
 No. https://github.com/MaskRay/ccls/issues/110
