@@ -5,10 +5,12 @@
   - [[Initialization options]]
   - [[FAQ]]
 * Editor configuration
+  - [[Atom]]
   - [[Emacs]]
-  - [[coc.nvim]]
-  - [[LanguageClient-neovim]]
-  - [[vim-lsp]]
+  - Vim/Neovim
+    + [[coc.nvim]]
+    + [[LanguageClient-neovim]]
+    + [[vim-lsp]]
   - [[Visual Studio Code]]
 * [[Debugging]]
 * [[Client feature table]]
