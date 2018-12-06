@@ -16,7 +16,20 @@ https://melpa.org/#/ccls
 
 ### Configure
 
-spacemacs: set `c-c++-backend` to `lsp-ccls` in the `+lang/c-c++` layer
+#### spacemacs
+
+set `c-c++-backend` to `lsp-ccls` in the `+lang/c-c++` layer
+
+#### use-package
+
+```elisp
+(use-package lsp-mode
+  :commands lsp
+  :config (require 'lsp-clients))
+
+(use-package ccls :defer t)
+(add-hook 'c++-mode-hook (lambda () (require 'ccls) (lsp)))
+```
 
 The only required configuration is `ccls-executable`. Others have good defaults.
 
@@ -29,8 +42,6 @@ The only required configuration is `ccls-executable`. Others have good defaults.
 
 ;; ;; Log file
 ;; (setq ccls-extra-args '("--log-file=/tmp/cq.log"))
-;; ;; Cache directory, both relative and absolute paths are supported
-;; (setq ccls-initialization-options '(:cacheDirectory ".ccls-cache"))
 ```
 
 A more flexible way is to leave `ccls-executable` unchanged (default: `ccls`) and create a shell wrapper named `ccls` that is in your `PATH`:
