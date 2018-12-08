@@ -6,7 +6,9 @@
   - [[FAQ]]
 * Editor configuration
   - [[Atom]]
-  - [[Emacs]]
+  - Emacs
+    + [[lsp-mode]] (+ emacs-ccls)
+    + [[eglot]]
   - Vim/Neovim
     + [[coc.nvim]]
     + [[LanguageClient-neovim]]
