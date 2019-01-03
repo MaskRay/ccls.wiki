@@ -1,10 +1,6 @@
-* [[Home]]
-  - [[Getting started]]
-  - [[Build]]
-  - [[compile_commands.json]]
-  - [[Initialization options]]
-  - [[FAQ]]
-* Editor configuration
+[[Home]]
+* [[Build]]
+* [[Editor Configuration]]
   - [[Atom]]
   - Emacs
     + [[lsp-mode]] (+ emacs-ccls)
@@ -14,6 +10,8 @@
     + [[LanguageClient-neovim]]
     + [[vim-lsp]]
   - [[Visual Studio Code]]
+* [[Project Setup]]
+* [[Customization]]
 * [[Debugging]]
-* [[Client feature table]]
+* [[FAQ]]
 * [[LSP]]
