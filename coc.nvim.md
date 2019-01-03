@@ -1,5 +1,4 @@
-1. See [[Getting started]] to build the `ccls` executable
-2. Install [coc.nvim](https://github.com/neoclide/coc.nvim)
+Install [coc.nvim](https://github.com/neoclide/coc.nvim)
 
 `~/.config/nvim/coc-settings.json`
 ```jsonc

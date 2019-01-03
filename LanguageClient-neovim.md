@@ -1,7 +1,4 @@
-1. See [[Getting started]] to build the `ccls` executable
-2. Install [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
-
-### Install LanguageClient-neovim
+## Install [LanguageClient-neovim](https://github.com/autozimu/LanguageClient-neovim)
 
 * Check out the `next` branch
 * Systems with prebuilt: `./install.sh`

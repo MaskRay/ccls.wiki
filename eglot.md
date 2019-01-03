@@ -1,7 +1,6 @@
-1. See [[Getting started]] to build the `ccls` executable
-2. Install [eglot](https://github.com/joaotavora/eglot)
-3. Open a C/C++/ObjC source file.
-4. `M-x eglot-ensure`
+1. Install [eglot](https://github.com/joaotavora/eglot)
+2. Open a C/C++/ObjC source file.
+3. `M-x eglot-ensure`
 
 
 eglot uses builtin `project.el` to detect the project root. If you want to use projectile:
