@@ -1,18 +1,22 @@
 **ccls** is a stand-alone server implementing the [Language Server
 Protocol](https://langserver.org/) for C, C++, and Objective-C languages.  It
-can be used with [any editor](Editor-Configuration.md) which provides an LSP
+can be used with [any editor](Editor-Configuration) which provides an LSP
 client implementation. It originates from [cquery](https://github.com/cquery-project/cquery).
 
 The language client (editor plugin) opens an instance of **ccls** for each
 project. **ccls** runs in the background, indexing the source code in the
 project and responding to requests from editors.
 
-**ccls** uses the Clang+LLVM `libLLVM` library to parse your source code, so
+**ccls** uses the Clang+LLVM C++ libraries to parse your source code, so
 it will recognize all language features supported by Clang.
 
 ## [[Build]]
 
-First you must build **ccls**. You may (optionally) install it.
+First you must build **ccls**
+
+## [[Install]]
+
+You may (optionally) install **ccls**.
 
 ## [[Editor Configuration]]
 

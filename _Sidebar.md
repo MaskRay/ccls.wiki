@@ -1,5 +1,6 @@
 [[Home]]
 * [[Build]]
+* [[Install]]
 * [[Editor Configuration]]
   - [[Atom]]
   - Emacs

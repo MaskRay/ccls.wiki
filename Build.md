@@ -9,12 +9,13 @@ Otherwise, you'll need to build **ccls** from source.  You will need:
   * Clang 5 or higher.
   * GCC 7.2 or higher (`optional,string_view` require libstdc++7 or higher)
   * MSVC 2017 or higher (included with VS2017 Build Tools)
-* On GNU/Linux, either GNU make or Ninja (optional on other systems)
+* On POSIX systems, either GNU make or Ninja (optional on other systems)
 
 The simplest/quickest build with all defaults (only for POSIX systems) is:
 
 ```sh
 git clone --depth=1 --recursive https://github.com/MaskRay/ccls
+cd ccls
 cmake -H. -BRelease -DCMAKE_BUILD_TYPE=Release
 cmake --build Release
 ```
@@ -81,8 +82,7 @@ for your system, as well as methods of obtaining and locating Clang+LLVM.
 
 ## Choosing Clang+LLVM
 
-**ccls** requires `libLLVM` to implement its code parsing.  There are many
-ways it can be obtained.
+**ccls** requires LLVM and Clang. There are many ways they can be obtained.
 
 * `-DSYSTEM_CLANG=(ON|OFF)`
 
@@ -99,9 +99,16 @@ system you will need to install `libclang-*-dev` and `llvm-*-dev` packages (or
 equivalent) in order to have the correct libraries.  If they are installed
 into the standard locations for our system, CMake will locate them.
 
-```sh
-cmake -DSYSTEM_CLANG=ON
-```
+Use `-DSYSTEM_CLANG=ON`.
+
+* `-DCMAKE_PREFIX_PATH=<path>`
+
+  CMake searches the paths in `CMAKE_PREFIX_PATH` for `include` and `lib`
+  subdirectories containing the required Clang headers and libraries, e.g.
+
+  `-DSYSTEM_CLANG=ON -DCMAKE_PREFIX_PATH=/usr/local/llvm70`
+
+  You may add multiple directories for `include` and `lib` separated by a `;`.
 
 ### Alternate Clang+LLVM
 
@@ -110,13 +117,7 @@ it for you, or if you want to build Clang+LLVM from source, or if CMake can't
 find your installation of Clang+LLVM for any other reason, set the
 `CMAKE_PREFIX_PATH` CMake variable to point to the correct location:
 
-* `-DCMAKE_PREFIX_PATH=<clang-install-path>`
-
-  CMake searches the paths in `CMAKE_PREFIX_PATH` for `include` and `lib`
-  subdirectories containing the required Clang headers and libraries.
-
-  You may add multiple directories for `include` and `lib` separated by a `;`,
-  e.g.: `-DCMAKE_PREFIX_PATH="$HOME/Dev/llvm/release;$HOME/Dev/llvm/tools/clang"`
+Similar as System Clang+LLVM, `-DSYSTEM_CLANG=ON -DCMAKE_PREFIX_PATH=clang+llvm-7.0.0-x86_64-linux-gnu-ubuntu-16.04`
 
 ## GNU/Linux
 
