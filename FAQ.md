@@ -16,7 +16,7 @@ options with GCC which are not available in Clang you can use
 remove them.
 
 If you want to convince Clang to use the GCC header files you can add the
-`--gcc-toolchain` option either via the [`.ccls` file](Customization#ccls-file)
+`--gcc-toolchain` option either via the [`.ccls` file](Project-Setup#ccls-file)
 or the [`clang.extraArgs](Customization#clangextraargs--clangexcludeargs)
 initialization option.  For example to choose the GCC system header files you
 might add:
@@ -129,7 +129,7 @@ use `c-index-test`.
 `Debug/clang+llvm-6.0.0-x86_64-linux-gnu-ubuntu-16.04/bin/c-index-test -index-file local /tmp/c/a.cc -isystem/usr/include/c++/7.3.0 -isystemyour_include_path2`
 
 Play with your `-isystem` options until you get a group of options that you
-can add to the [`.ccls` file](Customization#ccls-file) or add through
+can add to the [`.ccls` file](Project-Setup#ccls-file) or add through
 `clang.extraArgs`.
 
 ## Inspect index files
