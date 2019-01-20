@@ -27,7 +27,7 @@ echo '#include <stddef.h>\nint main() {}' > a.cc
 nvim a.cc
 ```
 
-For a larger project, you'll need [[.ccls|Getting-started#ccls]] or [[compile_commands.json]] in your project root.
+For a larger project, you'll need [[.ccls|Project-Setup#ccls-file]] or [[compile_commands.json|Project-Setup#compile_commandsjson]] in your project root.
 
 These features will work out-of-the-box. Find more on coc.nvim's README.
 
