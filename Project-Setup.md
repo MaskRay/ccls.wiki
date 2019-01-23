@@ -89,29 +89,22 @@ ln -s $(buck targets --show-output :helloworld#compilation-database | cut -d ' '
 
 ### stdout of an external command
 
-You may use the initialization option `"compilationDatabaseCommand"` to provide the JSON compilation database. ccls will read its stdout rather than read `compile_commands.json`. This may be useful when ccls cannot parse the `compile_commands.json` correctly (e.g. MSVC cl.exe, Intel C++ Compiler options)
+If the initialization option `"compilationDatabaseCommand"` is set, the command will be executed by ccls to provide the JSON compilation database. ccls will read its stdout rather than read `compile_commands.json`. This may be useful when ccls cannot parse the `compile_commands.json` correctly (e.g. MSVC cl.exe, Intel C++ Compiler options)
 
-```sh
-# extra command line option
-'--init={"compilationDatabaseCommand":"mycompdb"}'
-```
-
-```elisp
-(setq ccls-initialization-options '(:compilationDatabaseCommand "mycompdb"))
-```
-
-Suppose the project is at `/tmp/c`, `mycompdb /tmp/c` will be executed with stdin=initializationOptions and the stdout should be a JSON compilation database.
-
-You may use this shell script as a starting point:
+ccls shell script wrapper:
 ```zsh
 #!/bin/zsh
-# mycompdb /tmp/c
-cat >> /tmp/initialization-options
-cat <<e
-[ { "arguments": [ "c++", "a.o", "a.cc" ],
-    "directory": "/tmp/c", "file": "a.cc" } ]
-e
+/path/to/Release/ccls --init='{"compilationDatabaseCommand":"/tmp/c/x"}' "$@"
 ```
+
+`/tmp/c/x`:
+```zsh
+#!/bin/zsh
+# cat >> /tmp/initialization-options # stdin is initialization options
+print '[{"arguments":["c++","-c","a.cc"],"directory":"/tmp/c","file":"a.cc"}]'
+```
+
+Suppose the project is at `/tmp/c`, `/tmp/c/x /tmp/c` will be executed with stdin=initializationOptions and the stdout should be a JSON compilation database.
 
 An example to scrub Intel C++ Compiler options (or, even easier, check out `clang.excludeArgs` in the [Initialization options](https://github.com/MaskRay/ccls/wiki/Initialization-options)):
 ```zsh

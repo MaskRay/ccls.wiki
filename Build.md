@@ -224,21 +224,14 @@ ninja -C Release
 
 ## Notes on compiling Clang+LLVM from source
 
-* `include/llvm/Config/config.h`
-* `include/clang/Config/config.h`
-* `lib/libclangIndex.so`
-* `lib/libLLVM{Support,...}.so` or `lib/libLLVM{Support,...}.a` or
-  `lib/libLLVM.so`
-
 MaskRay's config (building trunk LLVM at `~/llvm/Release/`):
 
 ```sh
 git clone https://git.llvm.org/git/llvm.git
 git clone https://git.llvm.org/git/clang.git llvm/tools/clang
 cd llvm
-# create a build directory named `Release/`
 cmake -H. -BRelease -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DLLVM_ENABLE_LLD=ON -DLLVM_TARGETS_TO_BUILD=X86
-ninja -C Release clangFormat clangFrontendTool clangIndex clangTooling
+ninja -C Release clang clangFormat clangFrontendTool clangIndex clangTooling cxx
 ```
 
 * Remove `LLVM_ENABLE_LLD` if you don't have lld (a much faster linker than bfd/gold) installed
@@ -255,7 +248,7 @@ ninja -C Release
 `-DCMAKE_PREFIX_PATH=` is a `;`-separated list where you can find:
 
 * `llvm`: llvm source
-* `llvm/tools/clang`: clang source (`git clone https://git.llvm.org/git/clang.git`)
+* `llvm/tools/clang`: clang source
 * `llvm/Release`: build directory. `include/` contains generated llvm header files, e.g. `include/llvm/Config/config.h`
 * `llvm/Release/tools/clang`: build directory. `include/` contains generated clang header files, e.g. `include/clang/Config/config.h`
 
@@ -266,11 +259,11 @@ The cmake build system is expected to find these files:
 ~/llvm/Release/include/llvm/Config/config.h
 ~/llvm/Release/tools/clang/include/clang/Config/config.h
 # libclangIndex.so
-~/llvm/Release/lib/libclangIndex.so
+~/llvm/Release/lib/libclangIndex.so or libclangIndex.a
 # -resource-dir
 ~/llvm/Release/lib/clang/7.0.0
 # clang+llvm libraries
 ~/llvm/Release/lib/libclangDriver.so
-~/llvm/Release/lib/libLLVMSupport.so
+~/llvm/Release/lib/libLLVMSupport.so or libLLVMSupport.a
 ...
 ```
