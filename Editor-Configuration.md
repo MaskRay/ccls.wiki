@@ -1,4 +1,4 @@
-| Feature/Client             | [emacs-ccls]    | [vscode-ccls] | [atom-ide-ccls] | [eglot]   | [LC-neovim] | [ale] | [vim-lsp] | [coc.nvim] |
+| Feature/Client             | [emacs-ccls]    | [vscode-ccls] | [atom-ide-ccls] | [eglot]   | [LanguageClient-neovim] | [ale] | [vim-lsp] | [coc.nvim] |
 | -------------------------- | --------------- | ------------- | --------------- | --------- | ----------- | ----- | --------- | ---------- |
 | hover                      | ✓               | ✓             | ✓               | ✓         | ✓           | ✓     | ✓         | ✓          |
 | Diagnostics                | lsp-ui-flycheck | ✓             | ✓               | flymake   | ✓           | ✓     |           | ✓          |
@@ -8,13 +8,12 @@
 | codeLens                   | ✓               | ✓             | ✓               |           |             |       |           | ✓          |
 | onTypeFormatting           | ✓               | ✓             | ✓               |           |             |       |           | ✓          |
 | semanticHighlight          | ✓               | ✓             | ✓               |           |             |       |           |
-| Custom Location[] requests | ✓               | Partial       |                 |           | ✓           |       |           |
+| Custom Location[] requests | ✓               | Partial       |                 |           | ✓           |       |           | ✓
 | Hierarchical Symbol        | ✓               | ✓             | ✓               |           |             |       |           | ✓          |
 
-- `LC` for Language Client.
 - Atom IDE: [atom-ide-ccls]
 - Emacs: [eglot][emacs-ccls](depended on [lsp-mode])
-- (Neo)Vim: [ale][coc.nvim] [LanguageClient-neovim][vim-lsp].
+- (Neo)Vim: [ale] [coc.nvim] [LanguageClient-neovim] [vim-lsp].
 - VSCode: [vscode-ccls]
 
 ### Custom `Location[]` requests
@@ -27,7 +26,7 @@ https://github.com/MaskRay/ccls/wiki/FAQ#definitions and following sections.
 [eglot]: https://github.com/joaotavora/eglot
 [emacs-ccls]: https://github.com/MaskRay/emacs-ccls
 [atom-ide-ccls]: https://github.com/isundaylee/atom-ide-ccls
-[lc-neovim]: https://github.com/autozimu/LanguageClient-neovim
+[LanguageClient-neovim]: https://github.com/autozimu/LanguageClient-neovim
 [lsp-mode]: https://github.com/emacs-lsp/lsp-mode
 [vim-lsp]: https://github.com/prabirshrestha/vim-lsp
 [vscode-ccls]: https://github.com/MaskRay/vscode-ccls

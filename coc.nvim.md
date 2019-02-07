@@ -1,6 +1,7 @@
 Install [coc.nvim](https://github.com/neoclide/coc.nvim)
 
-`~/.config/nvim/coc-settings.json`
+Open config file with command `:CocConfig`
+
 ```jsonc
 {
   "languageserver": {
