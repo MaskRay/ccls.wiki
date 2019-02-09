@@ -99,12 +99,10 @@ So you could hit `<space>-t` to see callees up to 3rd level if you set `<leader>
 The `vscode-ccls` extension doesn't provide any debugger integration. One popular option is to use the [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools) extension for this aspect. By default however, `vscode-cpptools` provides editor features that overlap with CQuery, which yields duplicate results in things like autocomplete. The following settings may be applied to disable the editor support of `vscode-cpptools` to prevent this from happening, while still retaining the debugger features.
 
 ```json
-{
-  "C_Cpp.autocomplete": "Disabled",
-  "C_Cpp.formatting": "Disabled",
-  "C_Cpp.errorSquiggles": "Disabled",
-  "C_Cpp.intelliSenseEngine": "Disabled",
-}
+"C_Cpp.autocomplete": "Disabled",
+"C_Cpp.formatting": "Disabled",
+"C_Cpp.errorSquiggles": "Disabled",
+"C_Cpp.intelliSenseEngine": "Disabled",
 ```
 
 ### Semantic Navigation
