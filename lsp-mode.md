@@ -33,20 +33,10 @@ The only required configuration is `ccls-executable`. Others have good defaults.
 
 ```elisp
 (setq ccls-executable "/path/to/ccls/Release/ccls")
-;; ;; Some Linux distributions have packages that install to /usr/bin/ccls
-;; (setq ccls-executable "/usr/bin/ccls")
-
-;; ;; Log file
 ;; (setq ccls-args '("--log-file=/tmp/ccls.log"))
 ```
 
-A more flexible way is to leave `ccls-executable` unchanged (default: `ccls`) and create a shell wrapper named `ccls` that is in your `PATH`:
-```zsh
-#!/bin/zsh
-#export CCLS_TRACEME=1 # if you want to debug ccls, stop it right after main() is called
-#export LD_LIBRARY_PATH=~/llvm/Release/lib # if you link against shared library libLLVM.so, not statically
-exec ~/ccls/Release/ccls --log-file=/tmp/ccls.log "$@"
-```
+You may leave `ccls-executable` unchanged (default: `ccls`) and create a [shell script wrapper](Install#shell-script-wrapper).
 
 Some common settings to lsp-mode lsp-ui and emacs-ccls:
 
@@ -58,11 +48,13 @@ Some common settings to lsp-mode lsp-ui and emacs-ccls:
 When `M-x lsp` is invoked, projectile is consulted to locate the project root which determines the associated lsp-mode workspace.
 If your project has subprojects, `(projectile-project-root)` may think files in the subproject belong to the child workspace, which is not desired. `touch .ccls-root` in the root directory to override projectile roots.
 
-Read `lsp-project-whitelist lsp-project-blacklist` if you don't want to start ccls for some paths.
-
-
 #### flycheck
-If you are flycheck user, make sure `  (setq-default flycheck-disabled-checkers '(c/c++-clang c/c++-cppcheck c/c++-gcc))`, otherwise wrong error messages may occur.
+
+flymake is used by default.
+
+To use flycheck, `(setq lsp-prefer-flymake nil)`. You may also need `(setq-default flycheck-disabled-checkers '(c/c++-clang c/c++-cppcheck c/c++-gcc))` to disable other checkers.
+
+![](https://ptpb.pw/5KIc.jpg)
 
 ### Diagnostics
 
@@ -74,9 +66,9 @@ The buffer `*lsp-ccls stderr*` and `--log-file=/tmp/cq.log` contain logs.
 
 Also refer to [[Debugging]].
 
-## [[Initialization options|Project-Setup#InitializationOptions]]
+## [[Initialization options|Customization#initialization-options]]
 
-Initialization options are defined in [config.hh](https://github.com/MaskRay/ccls/blob/master/src/config.hh), but you need to customize them in S-exp.
+You need to customize initialization options in S-exp.
 Use `t` for true, `:json-false` for false, `:json-null` for null.
 
 ```elisp
@@ -207,10 +199,6 @@ Add `company-lsp` to `company-backends`. ccls has a fuzzy matching algorithm to 
 ```
 
 ![company-lsp + company-quickhelp](https://ptpb.pw/AC6J.jpg)
-
-### lsp-ui-flycheck
-
-![](https://ptpb.pw/5KIc.jpg)
 
 ### Semantic highlighting
 

@@ -33,6 +33,8 @@ will show the compiler arguments used to index files.
 
 ## Initialization Options
 
+Initialization options are defined in [config.hh](https://github.com/MaskRay/ccls/blob/master/src/config.hh).
+
 Each language client may have its own way to specify initialization options.
 Also, initialization options can be specified on the `ccls` command line using
 the [`--init` option](#--initjson).

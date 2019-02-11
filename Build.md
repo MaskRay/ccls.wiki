@@ -9,7 +9,7 @@ Otherwise, you'll need to build **ccls** from source.  You will need:
   * GCC 7.2 or higher (`optional,string_view` require libstdc++7 or higher)
   * MSVC 2017 or higher (included with VS2017 Build Tools)
 * On POSIX systems, either GNU make or Ninja (optional on other systems)
-* Clang+LLVM headers and libraries
+* Clang+LLVM headers and libraries, version >= 7 ([0.20181225.8](https://github.com/MaskRay/ccls/releases/tag/0.20181225.8) is the last release that supports clang 6)
 
 The simplest/quickest build with all defaults (only for POSIX systems) is:
 
