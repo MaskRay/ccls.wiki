@@ -15,9 +15,11 @@ nvim +PlugInstall +UpdateRemotePlugins +qa
 `~/.config/nvim/settings.json` (optional, by default it creates cache directory `.ccls-cache` in the project root)
 ```json
 {
-        "initializationOptions": {
-                "cacheDirectory": "/tmp/ccls"
-        }
+  "initializationOptions": {
+    "cache": {
+      "directory": "/tmp/ccls"
+    }
+  }
 }
 ```
 

@@ -18,20 +18,20 @@ To tell the extension where to find ccls, either add ccls to your `PATH` or set 
 "ccls.launch.command": "/path/to/ccls/Release/ccls",
 ```
 
-### `ccls.cacheDirectory`
+### `ccls.cache.directory`
 
 By default, ccls will store indexes in `.ccls-cache` of the workspace (more technically, the current working directory of ccls, which may not be what you think is the workspace root).
 
 You can set:
 
 ```javascript
-"ccls.cacheDirectory": "${workspaceFolder}/.ccls-cache/"
+"ccls.cache.directory": "${workspaceFolder}/.ccls-cache/"
 ```
 
 or use a global cache directory:
 
 ```javascript
-"ccls.cacheDirectory": "/tmp/ccls-cache/"
+"ccls.cache.directory": "/tmp/ccls-cache/"
 ```
 
 ### `ccls.clang.extraArgs`

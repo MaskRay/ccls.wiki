@@ -39,14 +39,20 @@ Each language client may have its own way to specify initialization options.
 Also, initialization options can be specified on the `ccls` command line using
 the [`--init` option](#--initjson).
 
-#### `cacheDirectory`
+#### `cache.directory`
 
 Default: `".ccls-cache"`
+
+**This option was named `cacheDirectory` in the 0.20181225.8 release and before.**
 
 If your project is `/a/b`, cache directories will be created at
 `/a/b/.ccls-cache/@a@b/` (files under the project root)
 `/a/b/.ccls-cache/@@a@b/` (files outside the project root,
 e.g. `/usr/include/stdio.h`).
+
+If the path name is longer than the system limit, set `cache.hierarchicalPath` to true.
+The cache files will be stored in a hierarchical manner: `/a/b/.ccls-cache/a/b/`.
+Be careful if you specify an absolute path as files indexed by different projects may conflict.
 
 This can also be an absolute path. Because the project path is encoded with
 `@`, cache directories of different projects will not conflict.
@@ -58,11 +64,13 @@ When ccls is started, it will try loading cache files if they are not stale
 If the argument is an empty string, the cache will be stored only in memory.
 Use this if you don't want to write cache files.
 
-Example: `{"cacheDirectory": "/work/cache/ccls"}`
+Example: `{"cache": {"directory": "/tmp/ccls-cache"}}`
 
-#### `cacheFormat`
+#### `cache.format`
 
 Default: `"binary"`
+
+**This option was named `cacheFormat` in the 0.20181225.8 release and before.**
 
 Specify the format of the cached index files.  Binary is a compact binary
 serialization format.
@@ -240,10 +248,10 @@ incrementally.
 
 If set to `true`, a document is re-indexed for every (unsaved) change.
 Performance may suffer, but it is convenient for playground projects.
-Generally this is best used in conjunction with empty `cacheDirectory` to
+Generally this is best used in conjunction with empty `cache.directory` to
 avoid writing cache files to disk.
 
-Example: `{"cacheDirectory": "", "index": {"onChange": true}}`
+Example: `{"cache": {"directory": ""}, "index": {"onChange": true}}`
 
 #### `index.trackDependency`
 

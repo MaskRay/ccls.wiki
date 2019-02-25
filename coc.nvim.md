@@ -10,7 +10,9 @@ Open config file with command `:CocConfig`
       "filetypes": ["c", "cpp", "cuda", "objc", "objcpp"],
       "rootPatterns": [".ccls", "compile_commands.json", ".vim/", ".git/", ".hg/"],
       "initializationOptions": {
-         "cacheDirectory": "/tmp/ccls"
+         "cache": {
+           "directory": ".ccls-cache"
+         }
        }
     }
   }
