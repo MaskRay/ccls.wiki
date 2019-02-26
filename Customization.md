@@ -95,7 +95,7 @@ when indexing.
 Conversely, you can add more arguments using `clang.extraArgs` (this could
 also be done through the `.ccls` file).
 
-Example: `{"clang": {"excludeArgs": "-frounding-math"}}`
+Example: `{"clang": {"excludeArgs": ["-frounding-math"]}}`
 
 #### `clang.pathMappings`
 
