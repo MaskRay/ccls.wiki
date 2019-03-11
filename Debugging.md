@@ -6,6 +6,8 @@ First of all, use a [`Debug` build](Build#cmake-options). It is compiled with
 Enable [logging](Customization#--log-filefile----log-file-appendfile) and
 [verbose](Customization#-vn) mode when starting the server.
 
+`-log-file=/tmp/ccls.log -v=1`
+
 ### stderr
 
 You can find stderr output in:
