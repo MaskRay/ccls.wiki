@@ -49,6 +49,9 @@ indexing.
   files as you open them, by setting `index.initialBlacklist` to `["."]` (a
   regular expression that will match every file).
 
+* You can copy `.ccls-cache` built from a more powerful machine.
+  See [`clang.pathMappings`](Customization#clangpathMappings).
+
 Note that when you edit a header file, `ccls` will automatically open the
 associated (by name) source file if one exists, and index it as well to locate
 definitions of symbols declared in the header file.  For example, if you edit
