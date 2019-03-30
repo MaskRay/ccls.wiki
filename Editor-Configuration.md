@@ -15,6 +15,7 @@
 - Emacs: [eglot] [emacs-ccls]
 - (Neo)Vim: [coc.nvim] [ale] [LanguageClient-neovim] [vim-lsp]
 - VSCode: [vscode-ccls]
+- Monaco Editor: [monaco-editor]
 
 ### Custom `Location[]` requests
 
@@ -30,3 +31,4 @@ https://github.com/MaskRay/ccls/wiki/FAQ#definitions and following sections.
 [lsp-mode]: https://github.com/emacs-lsp/lsp-mode
 [vim-lsp]: https://github.com/prabirshrestha/vim-lsp
 [vscode-ccls]: https://github.com/MaskRay/vscode-ccls
+[monaco-editor]: https://github.com/MaskRay/ccls/wiki/Monaco-Editor

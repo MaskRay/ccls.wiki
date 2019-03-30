@@ -11,6 +11,7 @@
     + [[LanguageClient-neovim]]
     + [[vim-lsp]]
   - [[Visual Studio Code]]
+  - [[Monaco Editor | https://github.com/MaskRay/ccls/wiki/Monaco-Editor]]
 * [[Project Setup]]
 * [[Customization]]
 * [[Debugging]]
