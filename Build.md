@@ -91,11 +91,11 @@ are installed into the standard locations for our system, `CMAKE_PREFIX_PATH`
 is not required.
 
 A simple `cmake -GNinja -H. -BRelease` (remove `-GNinja` if you don't use
-Ninja) works for at least the following distributions:
+Ninja) works for many distributions. The required system packages are:
 
-* Arch Linux
-* Fedora Linux
-* Gentoo Linux
+* Arch Linux: `clang` `llvm`
+* Fedora Linux: `clang` `clang-devel` `llvm-devel`
+* Gentoo Linux: `clang`
 * Void Linux
 
 ### Prebuilt Clang+LLVM binaries

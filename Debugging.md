@@ -36,20 +36,11 @@ done indexing. However, for many other issues, such as project file loading
 (`project.cc`) and C/C++ parsing and indexing `indexer.cc`, you need to set an
 early breakpoint to be able to trace the code.
 
-It is simplest to use [[LC-neovim]] for debugging (even if you use Emacs or
-VSCode) because it can be started with simple shell command.
+Export the environment variable `CCLS_TRACEME=1` or `CCLS_TRACEME=s` before starting ccls.
+Consider using a [shell script wrapper](Install#shell-script-wrapper).
 
-```vim
-# vimrc
-nn ,al :LanguageClientStart<cr>
-```
-
-```sh
-rm -r /tmp/ccls && CCLS_TRACEME=1 nvim a.cc +'normal ,al'
-```
-
-The Neovim buffer will hang there because `CCLS_TRACEME=1` causes the `ccls`
-process to SIGTSTP itself. In another shell, `gdb -p $(pgrep -fn debug/ccls)`
+`CCLS_TRACEME=1` or `s` causes the `ccls` process to SIGTSTP/SIGSTOP itself.
+In another shell, `gdb -p $(pgrep -fn ccls)`
 
 ### Poor man's breakpoint
 

@@ -296,13 +296,26 @@ Specify `hierarchy:true` to enable hierarchical view.
 
 ## [`$ccls/member`](https://github.com/MaskRay/ccls/blob/master/src/messages/ccls_member.cc)
 
-Recursively list member variables of a record type. 😂 nobody has implemented vscode-ccls UI for the feature. Help wanted!
+Recursively list member variables of a record type.
 
 * <code>struct <kbd>A</kbd>:B{void f()override;};</code> lists `B` or `B::f()`
 
 If parameter `kind:3` is specified, list member functions/functions in a namespace
 
 * <code>struct <kbd>A</kbd>{void f();};</code> lists `A::f()`
+
+Sample requests:
+
+```javascript
+// member variables / variables in namespaces: kind:0 (default)
+{"jsonrpc":"2.0","id":1,"method":"$ccls/member","params":{"textDocument":{"uri":"file:///tmp/c/a.cc"},"position":{"line":0,"character":7}}}
+
+// member functions / functions in namespaces: kind:3
+{"jsonrpc":"2.0","id":2,"method":"$ccls/member","params":{"textDocument":{"uri":"file:///tmp/c/a.cc"},"position":{"line":0,"character":7},"kind":3}}
+
+// nested classes / types in namespaces: kind:2
+{"jsonrpc":"2.0","id":3,"method":"$ccls/member","params":{"textDocument":{"uri":"file:///tmp/c/a.cc"},"position":{"line":0,"character":7},"kind":2}}
+```
 
 ## Cases
 
