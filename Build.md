@@ -126,6 +126,14 @@ apt install clang-7 libclang-7-dev
 cmake -H. -BRelease -DCMAKE_PREFIX_PATH=/usr/lib/llvm-7
 ```
 
+### Fedora
+
+Available for Fedora 29 and later.
+
+```sh
+sudo dnf install ccls
+```
+
 ### Ubuntu
 
 To build from source you'll need `sudo apt install zlib1g-dev libncurses-dev`
