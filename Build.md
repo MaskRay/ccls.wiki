@@ -134,6 +134,14 @@ Available for Fedora 29 and later.
 sudo dnf install ccls
 ```
 
+### openSUSE Tumbleweed
+
+Available in openSUSE Tumbleweed
+
+```sh
+sudo zypper install ccls
+```
+
 ### Ubuntu
 
 To build from source you'll need `sudo apt install zlib1g-dev libncurses-dev`
