@@ -13,7 +13,7 @@
 
 - Atom IDE: [atom-ide-ccls]
 - Emacs: [eglot] [emacs-ccls]
-- (Neo)Vim: [coc.nvim] [ale] [LanguageClient-neovim] [vim-lsp]
+- (Neo)Vim: [coc.nvim] [ale] [LanguageClient-neovim] [vim-lsp] [vim-lsc]
 - VSCode: [vscode-ccls]
 - Monaco Editor: [monaco-editor]
 
@@ -30,5 +30,6 @@ https://github.com/MaskRay/ccls/wiki/FAQ#definitions and following sections.
 [LanguageClient-neovim]: https://github.com/autozimu/LanguageClient-neovim
 [lsp-mode]: https://github.com/emacs-lsp/lsp-mode
 [vim-lsp]: https://github.com/prabirshrestha/vim-lsp
+[vim-lsc]: https://github.com/natebosch/vim-lsc
 [vscode-ccls]: https://github.com/MaskRay/vscode-ccls
 [monaco-editor]: https://github.com/MaskRay/ccls/wiki/Monaco-Editor

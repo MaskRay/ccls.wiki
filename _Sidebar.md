@@ -10,6 +10,7 @@
     + [[coc.nvim]]
     + [[LanguageClient-neovim]]
     + [[vim-lsp]]
+    + [[vim-lsc]]
   - [[Visual Studio Code]]
   - [[Monaco Editor | https://github.com/MaskRay/ccls/wiki/Monaco-Editor]]
 * [[Project Setup]]
