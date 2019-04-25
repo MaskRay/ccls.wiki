@@ -1,15 +1,15 @@
-| Feature/Client             | [emacs-ccls]    | [vscode-ccls] | [atom-ide-ccls] | [eglot]   |[coc.nvim]|[LanguageClient-neovim]|[ale]|[vim-lsp]|
-| -------------------------- | --------------- | ------------- | --------------- | --------- |----------|-----------------------|-----|---------|
-| hover                      | ✓               | ✓             | ✓               | ✓         |✓         |✓                      |✓    |✓        |
-| Diagnostics                | ✓               | ✓             | ✓               | flymake   |✓         |✓                      |✓    |         |
-| documentHighlight          | ✓               | ✓             | ✓               | ✓         |✓         |✓                      |     |         |
-| signatureHelp              | echo area       | dropdown      | ✓               | echo area |✓         |✓                      |     |         |
-| snippets                   | ✓               | ✓             | ✓               | ✓         |✓         |                       |     |         |
-| codeLens                   | ✓               | ✓             | ✓               |           |✓         |                       |     |         |
-| onTypeFormatting           | ✓               | ✓             | ✓               |           |✓         |                       |     |         |
-| semanticHighlight          | ✓               | ✓             | ✓               |           |          |                       |     |         |
-| Custom Location[] requests | ✓               | Partial       |                 |           |✓         |✓                      |     |         |
-| Hierarchical Symbol        | ✓               | ✓             | ✓               |           |✓         |                       |     |         |
+| Feature/Client             | [emacs-ccls]    | [vscode-ccls] | [atom-ide-ccls] | [eglot]   |[coc.nvim]|[LanguageClient-neovim]|[ale]|[vim-lsp]      |[vim-lsc]      |
+| -------------------------- | --------------- | ------------- | --------------- | --------- |----------|-----------------------|-----|---------------|---------------|
+| hover                      | ✓               | ✓             | ✓               | ✓         |✓         |✓                      |✓    |✓              |✓              |
+| Diagnostics                | ✓               | ✓             | ✓               | flymake   |✓         |✓                      |✓    |✓              |✓              |
+| documentHighlight          | ✓               | ✓             | ✓               | ✓         |✓         |✓                      |     |✓              |✓              |
+| signatureHelp              | echo area       | dropdown      | ✓               | echo area |✓         |✓                      |     |               |               |
+| snippets                   | ✓               | ✓             | ✓               | ✓         |✓         |                       |     |               |               |
+| codeLens                   | ✓               | ✓             | ✓               |           |✓         |                       |     |               |               |
+| onTypeFormatting           | ✓               | ✓             | ✓               |           |✓         |                       |     |               |               |
+| semanticHighlight          | ✓               | ✓             | ✓               |           |          |                       |     |               |               |
+| Custom Location[] requests | ✓               | Partial       |                 |           |✓         |✓                      |     |               |               |
+| Hierarchical Symbol        | ✓               | ✓             | ✓               |           |✓         |with [vim-ccls]        |     |with [vim-ccls]|with [vim-ccls]|
 
 - Atom IDE: [atom-ide-ccls]
 - Emacs: [eglot] [emacs-ccls]
@@ -31,5 +31,6 @@ https://github.com/MaskRay/ccls/wiki/FAQ#definitions and following sections.
 [lsp-mode]: https://github.com/emacs-lsp/lsp-mode
 [vim-lsp]: https://github.com/prabirshrestha/vim-lsp
 [vim-lsc]: https://github.com/natebosch/vim-lsc
+[vim-ccls]: https://github.com/m-pilia/vim-ccls
 [vscode-ccls]: https://github.com/MaskRay/vscode-ccls
 [monaco-editor]: https://github.com/MaskRay/ccls/wiki/Monaco-Editor
