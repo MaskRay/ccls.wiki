@@ -7,6 +7,7 @@
     + [[lsp-mode]] (+ emacs-ccls)
     + [[eglot]]
   - Vim/Neovim
+    + [[ALE]]
     + [[coc.nvim]]
     + [[LanguageClient-neovim]]
     + [[vim-lsp]]
