@@ -1,15 +1,16 @@
-| Feature/Client             | [emacs-ccls]    | [vscode-ccls] | [atom-ide-ccls] | [eglot]   |[coc.nvim]|[LanguageClient-neovim]|[ale]|[vim-lsp]      |[vim-lsc]      |
-| -------------------------- | --------------- | ------------- | --------------- | --------- |----------|-----------------------|-----|---------------|---------------|
-| hover                      | ✓               | ✓             | ✓               | ✓         |✓         |✓                      |✓    |✓              |✓              |
-| Diagnostics                | ✓               | ✓             | ✓               | flymake   |✓         |✓                      |✓    |✓              |✓              |
-| documentHighlight          | ✓               | ✓             | ✓               | ✓         |✓         |✓                      |     |✓              |✓              |
-| signatureHelp              | echo area       | dropdown      | ✓               | echo area |✓         |✓                      |     |               |               |
-| snippets                   | ✓               | ✓             | ✓               | ✓         |✓         |                       |     |               |               |
-| codeLens                   | ✓               | ✓             | ✓               |           |✓         |                       |     |               |               |
-| onTypeFormatting           | ✓               | ✓             | ✓               |           |✓         |                       |     |               |               |
-| semanticHighlight          | ✓               | ✓             | ✓               |           |          |                       |     |               |               |
-| Custom Location[] requests | ✓               | Partial       |                 |           |✓         |✓                      |     |               |               |
-| Hierarchical Symbol        | ✓               | ✓             | ✓               |           |✓         |with [vim-ccls]        |     |with [vim-ccls]|with [vim-ccls]|
+
+| Feature/Client             | [emacs-ccls]    | [vscode-ccls] | [atom-ide-ccls] | [eglot]   |[coc.nvim]|[LanguageClient-neovim]|[ale]          |[vim-lsp]      |[vim-lsc]      |
+| -------------------------- | --------------- | ------------- | --------------- | --------- |----------|-----------------------|---------------|---------------|---------------|
+| hover                      | ✓               | ✓             | ✓               | ✓         |✓         |✓                      |✓              |✓              |✓              |
+| Diagnostics                | ✓               | ✓             | ✓               | flymake   |✓         |✓                      |✓              |✓              |✓              |
+| documentHighlight          | ✓               | ✓             | ✓               | ✓         |✓         |✓                      |               |✓              |✓              |
+| signatureHelp              | echo area       | dropdown      | ✓               | echo area |✓         |✓                      |               |               |               |
+| snippets                   | ✓               | ✓             | ✓               | ✓         |✓         |                       |               |               |               |
+| codeLens                   | ✓               | ✓             | ✓               |           |✓         |                       |               |               |               |
+| onTypeFormatting           | ✓               | ✓             | ✓               |           |✓         |                       |               |               |               |
+| semanticHighlight          | ✓               | ✓             | ✓               |           |          |                       |               |               |               |
+| Custom Location[] requests | ✓               | Partial       |                 |           |✓         |✓                      |               |               |               |
+| Hierarchical Symbol        | ✓               | ✓             | ✓               |           |✓         |with [vim-ccls]        |with [vim-ccls]|with [vim-ccls]|with [vim-ccls]|
 
 - Atom IDE: [atom-ide-ccls]
 - Emacs: [eglot] [emacs-ccls]
