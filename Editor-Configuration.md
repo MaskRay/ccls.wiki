@@ -8,7 +8,7 @@
 | snippets                   | ✓               | ✓             | ✓               | ✓         |✓         |                       |               |               |               |
 | codeLens                   | ✓               | ✓             | ✓               |           |✓         |                       |               |               |               |
 | onTypeFormatting           | ✓               | ✓             | ✓               |           |✓         |                       |               |               |               |
-| semanticHighlight          | ✓               | ✓             | ✓               |           |with [vim-lsp-cxx-highlight]|                       |               |               |               |
+| semanticHighlight          | ✓               | ✓             | ✓               |           |with [vim-lsp-cxx-highlight]|with [vim-lsp-cxx-highlight]|               |with [vim-lsp-cxx-highlight]|               |
 | Custom Location[] requests | ✓               | Partial       |                 |           |✓         |✓                      |               |               |               |
 | Hierarchical Symbol        | ✓               | ✓             | ✓               |           |✓         |with [vim-ccls]        |with [vim-ccls]|with [vim-ccls]|with [vim-ccls]|
 
