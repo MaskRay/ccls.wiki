@@ -160,7 +160,7 @@ _appended_ to the compiler flags for files found in `compile_commands.json`.
 This argument should be added only when parsing C (`%c`), C++ (`%cpp`),
 Objective-C (`%objective-c`), or Objective-C++ (`%objective-c++`) files.
 
-### `%cu
+### `%cu`
 
 This argument should be added only when parsing CUDA files. If you want an option to be added
 to both CUDA and regular C++ files, write `%cpp %cu -DA`.

@@ -7,8 +7,8 @@ To set init options for `ccls`, add to `~/.vimrc` or `~/.vim/vimrc` (example for
 ```viml
 let g:ale_cpp_ccls_init_options = {
 \   'cache': {
-\       'directory': '/tmp/ccls/cache'),
-\   },
+\       'directory': '/tmp/ccls/cache'
+\   }
 \ }
 ```
 
