@@ -142,6 +142,8 @@ Every index action is counted: the initial load, a save action.
 
 Default: _empty_
 
+The clang resource directory (something like `.../lib/clang/9.0.0`) is hard-coded into ccls at compile time. You should be able to find `<resourceDir>/include/stddef.h`. Set this option to a non-empty string to override the hard-coded value.
+
 Use the path provided as the Clang resource directory rather the default.  See
 [Clang Resource Directory](Install#clang-resource-directory) for more
 information.

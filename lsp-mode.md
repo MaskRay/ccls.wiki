@@ -200,6 +200,8 @@ Add `company-lsp` to `company-backends`. ccls has a fuzzy matching algorithm to 
 
 ![company-lsp + company-quickhelp](https://ptpb.pw/AC6J.jpg)
 
+If completion does not work for you, make sure company-lsp is used: run <kbd>M-x</kbd> `company-diag` and make sure`Used backend:` includes `company-lsp`.
+
 ### Semantic highlighting
 
 To enable semantic highlighting:
