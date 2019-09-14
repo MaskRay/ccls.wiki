@@ -301,3 +301,13 @@ mkdir Debug; cd Debug
 bear make -j
 cd ..; ln -s Debug/compile_commands.json
 ```
+
+### ruby
+
+```zsh
+autoreconf
+mkdir Debug; cd Debug
+../configure --prefix=/tmp/opt
+bear make -j main
+cd ..; ln -s Debug/compile_commands.json
+```
