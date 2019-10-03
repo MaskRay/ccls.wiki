@@ -18,4 +18,5 @@
 * [[Customization]]
 * [[Debugging]]
 * [[FAQ]]
+* [[LSP Extensions]]
 * [[LSP]]
