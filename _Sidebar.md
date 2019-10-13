@@ -6,6 +6,7 @@
   - Emacs
     + [[lsp-mode]] (+ emacs-ccls)
     + [[eglot]]
+  - [[Kakoune]]
   - Vim/Neovim
     + [[ALE]]
     + [[coc.nvim]]
