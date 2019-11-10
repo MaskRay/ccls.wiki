@@ -17,6 +17,7 @@
   - [[Visual Studio Code]]
   - [[Monaco Editor | https://github.com/MaskRay/ccls/wiki/Monaco-Editor]]
 * [[Project Setup]]
+  - [[Example Projects]]
 * [[Customization]]
 * [[Debugging]]
 * [[FAQ]]
