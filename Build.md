@@ -163,6 +163,14 @@ Available in openSUSE Tumbleweed
 sudo zypper install ccls
 ```
 
+### Gentoo
+
+Available in Gentoo
+
+```sh
+sudo emerge dev-util/ccls
+```
+
 ### Ubuntu
 
 To build from source you'll need `sudo apt install zlib1g-dev libncurses-dev`.
