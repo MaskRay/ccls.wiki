@@ -10,13 +10,13 @@ Open config file with command `:CocConfig`
       "filetypes": ["c", "cpp", "cuda", "objc", "objcpp"],
       "rootPatterns": [".ccls-root", "compile_commands.json"],
       "initializationOptions": {
-         "cache": {
-           "directory": ".ccls-cache"
-         }
-       },
-       "client": {
-         "snippetSupport": true
-       }
+        "cache": {
+          "directory": ".ccls-cache"
+        },
+        "client": {
+          "snippetSupport": true
+        }
+      }
     }
   }
 }
