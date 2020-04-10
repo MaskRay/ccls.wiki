@@ -13,7 +13,7 @@ code vscode-ccls
 ```
 
 You probably will want to configure the vscode-ccls plugin before initial use.
-To access the configuration while running VS Code.  This may be perfomed via the _Command Pallete_.
+To access the configuration while running VS Code, this may be perfomed via the _Command Pallete_.
 (Hint: "Ctrl+Shift+P", or View->Command Pallete.), and enter the following text:
 
 * `@ext:ccls-project.ccls`
