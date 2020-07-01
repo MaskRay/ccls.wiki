@@ -31,7 +31,7 @@ First example:
 ```zsh
 cd /tmp; mkdir c; cd c
 git init  # let coc.nvim know this is a project
-echo '#include <stddef.h>\nint main() {}' > a.cc
+printf '#include <stddef.h>\nint main() {}\n' > a.cc
 nvim a.cc
 ```
 
