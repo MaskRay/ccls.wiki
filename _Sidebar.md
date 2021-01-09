@@ -11,6 +11,7 @@
     + [[ALE]]
     + [[coc.nvim]]
     + [[LanguageClient-neovim]]
+    + [[nvim-lspconfig]]
     + [[vim-lsp]]
     + [[vim-lsc]]
     + [[YouCompleteMe]]
