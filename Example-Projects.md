@@ -71,6 +71,10 @@ bear make -j
 cd ..; ln -s Debug/compile_commands.json
 ```
 
+### Qt
+
+See <https://github.com/MaskRay/ccls/issues/753> for an example.
+
 ### ruby
 
 ```zsh
