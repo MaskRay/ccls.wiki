@@ -12,6 +12,7 @@
     + [[coc.nvim]]
     + [[LanguageClient-neovim]]
     + [[nvim-lspconfig]]
+    + [[Sublime]]
     + [[vim-lsp]]
     + [[vim-lsc]]
     + [[YouCompleteMe]]
