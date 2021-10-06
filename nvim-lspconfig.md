@@ -4,7 +4,7 @@ Install [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) according to 
 You can customize initialization options with:
 
 ```lua
-local lspconfig = require'lspconfig'
+local lspconfig = require('lspconfig')
 lspconfig.ccls.setup {
   init_options = {
     cache = {
