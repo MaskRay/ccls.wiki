@@ -1,4 +1,4 @@
-Install [ALE](https://github.com/w0rp/ale) following its README.
+Install [ALE](https://github.com/dense-analysis/ale) following its README.
 
 ALE locates `.ccls-root` to set up the project root, see https://github.com/dense-analysis/ale/blob/master/autoload/ale/handlers/ccls.vim
 
