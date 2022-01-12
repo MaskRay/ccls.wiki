@@ -246,7 +246,7 @@ exec /opt/homebrew/bin/ccls --init='{"clang":{"extraArgs":[
 To build from source:
 ```sh
 brew info llvm
-cmake -H. -BRelease -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/usr/local/Cellar/llvm/<Your Version>/lib/cmake
+cmake -H. -BRelease -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix llvm)/lib/cmake"
 cmake --build Release
 ```
 
