@@ -1,3 +1,5 @@
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
+
 **ccls** is a stand-alone server implementing the [Language Server
 Protocol](https://langserver.org/) for C, C++, and Objective-C languages.  It
 can be used with [any editor](Editor-Configuration) which provides an LSP
