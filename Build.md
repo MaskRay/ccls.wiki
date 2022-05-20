@@ -164,14 +164,6 @@ cmake -H. -BRelease
 cmake --build Release
 ```
 
-### Fedora
-
-Available for Fedora 29 and later.
-
-```sh
-sudo dnf install ccls
-```
-
 ### openSUSE Tumbleweed
 
 Available in openSUSE Tumbleweed
