@@ -7,12 +7,12 @@
     + [[lsp-mode]] (+ emacs-ccls)
     + [[eglot]]
   - [[Kakoune]]
+  - [[Sublime]]
   - Vim/Neovim
     + [[ALE]]
     + [[coc.nvim]]
     + [[LanguageClient-neovim]]
     + [[nvim-lspconfig]]
-    + [[Sublime]]
     + [[vim-lsp]]
     + [[vim-lsc]]
     + [[YouCompleteMe]]
