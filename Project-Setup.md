@@ -38,7 +38,7 @@ See following initialization options (`ccls --init='...'`), which uses `build/co
       "/project_container/>/project_host/",
       "/opt/rh/gcc-toolset-10/root>"
     ],
-    "clang.extraArgs": [
+    "extraArgs": [
       "--gcc-toolchain=/opt/rh/gcc-toolset-10/root/usr"
     ]
   },
