@@ -258,6 +258,8 @@ cmake --build Release
 
 ### Windows
 
+Note: run `git submodule update --init` before building to avoid using system rapidjson.
+
 The Windows archive on releases.llvm.org does not contain library headers.
 Since **ccls** uses Clang C++ APIs, it is not possible to build **ccls** with
 these releases.  You must either:
@@ -294,8 +296,6 @@ cd ccls
 cmake -S. -BRelease -G Ninja -DCMAKE_CXX_FLAGS='-D_GLIBCXX_USE_CXX11_ABI=0'
 ninja -C Release
 ```
-
-`-D__STDC_FORMAT_MACROS` is because otherwise `mingw-w64-headers/crt/inttypes.h` does not define `PRIu64`.
 
 Try running `ccls.exe` once the above command finishes. 
 
