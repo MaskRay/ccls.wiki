@@ -238,12 +238,13 @@ cmake --build Release
 * With `devel/llvm90` add CMake flags `-DCMAKE_PREFIX_PATH=/usr/local/llvm90`
 * Use the releases.llvm.org prebuilt archive.
 
-### GuixSD (0.16)
+### GNU Guix
 
 ```sh
-guix package -i cmake clang gcc-toolchain
-cmake -S. -BRelease -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=/home/$USER/.guix-profile/bin/clang
-cmake --build Release
+guix shell --pure cmake clang make gcc-toolchain libffi git nss-certs coreutils
+git submodule init && git submodule update  # rapidjson in Guix currently too old for CMake 4
+cmake -S. -BRelease
+cmake --build Release -j$(nproc)
 ```
 
 ### Windows
