@@ -276,27 +276,41 @@ ninja -C Release
 
 #### MSYS2
 
-For 2, one possible way is use MSYS2, in MSYS2 MinGW 64-bit shell:
+One way to build ccls on Windows is to use MSYS2. Open the MSYS2 MinGW 64-bit shell and run:
+```
+pacman -S mingw-w64-x86_64-clang mingw-w64-x86_64-clang-tools-extra mingw64/mingw-w64-x86_64-polly \
+          mingw-w64-x86_64-cmake mingw-w64-x86_64-jq mingw-w64-x86_64-ninja mingw-w64-x86_64-ncurses \
+          mingw-w64-x86_64-rapidjson mingw-w64-x86_64-clang-analyzer mingw-w64-x86_64-mlir mingw-w64-x86_64-llvm \
+          mingw-w64-x86_64-llvm-libs \
+          cmake ninja clang
 
-```sh
-pacman -S mingw-w64-x86_64-clang mingw-w64-x86_64-clang-tools-extra mingw64/mingw-w64-x86_64-polly mingw-w64-x86_64-cmake mingw-w64-x86_64-jq mingw-w64-x86_64-ninja mingw-w64-x86_64-ncurses mingw-w64-x86_64-rapidjson mingw-w64-x86_64-clang-analyzer mingw-w64-x86_64-mlir
-#Below packages were required for me but i am stuck on later
-pacman -S cmake ninja clang
-# Download ccls
-cd ccls
-cmake -S. -BRelease -G Ninja -DCMAKE_CXX_FLAGS='-D_GLIBCXX_USE_CXX11_ABI=0'
-ninja -C Release
+# Download ccls and place it in your home directory
+cd ~/ccls
+cmake -S . -B Release -G Ninja && ninja -C Release && printf 'ccls.exe --version\r\n@pause' > Release/ccls-check.bat && explorer Release
 ```
 
-Try running `ccls.exe` once the above command finishes. 
+If everything builds successfully, the last command will open an Explorer window containing `ccls.exe` and `ccls-check.bat`. `ccls-check.bat` is just a small script that will open a Command Prompt window showing the version number of just built `ccls` binary.
 
-If you encounter `Entry Point Not Found` errors, it's most likely due to missing clang/stdc++ lib files.
-
-Get a copy of `libclang.dll` and `libstdc++-6.dll` from your `mingw64/bin/` and place them in your `ccls.exe` directory.
-
-```sh
-cp /mingw64/bin/libclang.dll /mingw64/bin/libstdc++-6.dll ~/ccls/Release/
+Try running `ccls-check.bat` by double-clicking it. Most likely, it will fail because some runtime DLL dependencies are missing. Copy libclang-cpp.dll, libstdc++-6.dll, and any other required DLLs (including transitive dependencies) from /mingw64/bin/ into the same directory as ccls.exe:
 ```
+cp /mingw64/bin/libclang-cpp.dll \
+   /mingw64/bin/libstdc++-6.dll \
+   /mingw64/bin/libffi-8.dll \
+   /mingw64/bin/libgcc_s_seh-1.dll \
+   /mingw64/bin/libiconv-2.dll \
+   /mingw64/bin/libLLVM-22.dll \
+   /mingw64/bin/libwinpthread-1.dll \
+   /mingw64/bin/libxml2-16.dll \
+   /mingw64/bin/libzstd.dll \
+   ~/ccls/Release/
+```
+If running ccls-check.bat still produces an error such as:
+```
+The code execution cannot proceed because XXX.dll was not found. Reinstalling the program may fix this problem. 
+```
+then another dependency is missing. Copy the referenced DLL from /mingw64/bin/ as well, and repeat the process until ccls.exe starts successfully.
+
+Once all required DLLs are copied, you will have a standalone "portable" version of ccls that can run outside the MSYS2 MinGW 64-bit environment.
 
 ## Build Clang+LLVM from the git monorepo
 
