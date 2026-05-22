@@ -209,6 +209,8 @@ If completion does not work for you, make sure company-lsp is used: run <kbd>M-x
 
 ### Semantic highlighting
 
+[Update: Important newer info from MaskRay's blog](https://maskray.me/blog/2024-10-20-ccls-and-lsp-semantic-tokens#emacs-ccls)
+
 To enable semantic highlighting:
 
 ```elisp
